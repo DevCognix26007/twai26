@@ -2,10 +2,11 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
 import { cn } from "@/components/ui/cn";
 
-/** Eyebrow + split-text display heading + lead, used by every home section. */
+/** Numbered label + serif display heading + lead, set on an editorial grid. */
 export function SectionHeading({
   id,
   eyebrow,
+  index,
   title,
   lead,
   align = "left",
@@ -13,23 +14,24 @@ export function SectionHeading({
 }: {
   id: string;
   eyebrow: string;
+  index?: string;
   title: string;
   lead?: string;
   align?: "left" | "center";
   className?: string;
 }) {
   return (
-    <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
-      <Reveal y={10}>
-        <p className={cn("eyebrow flex items-center gap-3", align === "center" && "justify-center")}>
-          <span className="h-px w-6 bg-line-strong" aria-hidden />
-          {eyebrow}
+    <div className={cn("max-w-4xl", align === "center" && "mx-auto text-center", className)}>
+      <Reveal y={8}>
+        <p className={cn("label flex items-center gap-3", align === "center" && "justify-center")}>
+          {index ? <span className="text-fg">{index}</span> : null}
+          <span>{eyebrow}</span>
         </p>
       </Reveal>
-      <SplitText as="h2" id={id} text={title} className="mt-5 text-display-lg font-semibold text-fg" stagger={0.06} />
+      <SplitText as="h2" id={id} text={title} className="display mt-5 text-display-lg" />
       {lead ? (
-        <Reveal delay={0.2} y={14}>
-          <p className={cn("mt-5 max-w-2xl text-lead text-fg-secondary", align === "center" && "mx-auto")}>{lead}</p>
+        <Reveal delay={0.15} y={12}>
+          <p className={cn("mt-6 max-w-2xl text-lead text-fg-secondary", align === "center" && "mx-auto")}>{lead}</p>
         </Reveal>
       ) : null}
     </div>

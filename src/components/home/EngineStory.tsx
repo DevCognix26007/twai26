@@ -14,7 +14,7 @@ import { SectionHeading } from "./SectionHeading";
  * sticks and tracks which step is in view (scroll-linked progress rail); on small
  * screens the steps simply stack.
  */
-export function EngineStory() {
+export function EngineStory({ index = "04" }: { index?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const reduce = useReduced();
@@ -29,9 +29,10 @@ export function EngineStory() {
       <div className="container-site">
         <SectionHeading
           id="engine-title"
-          eyebrow="Unified trading engine"
-          title="Research. Paper. *Live.*"
-          lead="The same strategy, the same risk limits, the same real prices — from first idea to live order. Nothing changes but who's at risk."
+          eyebrow="Engine"
+          index={index}
+          title="One engine, three modes."
+          lead="A strategy moves from research to the paper book to your broker without being rewritten. The limits and the prices stay the same at every stage."
         />
 
         <div ref={ref} className="mt-16 grid grid-cols-1 gap-x-10 gap-y-10 lg:grid-cols-12">
@@ -55,7 +56,7 @@ export function EngineStory() {
                       )}
                     >
                       <span className="num text-[12px]">{s.index}</span>
-                      <span className="mt-1 block text-display-sm font-semibold tracking-tight">{s.title}</span>
+                      <span className="display mt-1 block text-display-sm">{s.title}</span>
                     </a>
                   </li>
                 ))}
@@ -71,8 +72,8 @@ export function EngineStory() {
                   id={`step-${s.id}`}
                   aria-labelledby={`step-${s.id}-title`}
                   className={cn(
-                    "scroll-mt-28 rounded-2xl border bg-surface-1 p-6 transition-[border-color,box-shadow] duration-slow ease-out-expo sm:p-10 lg:min-h-[420px]",
-                    active === i ? "border-line-strong shadow-md" : "border-line",
+                    "scroll-mt-28 rounded-xl border bg-surface-1 p-6 transition-[border-color] duration-slow ease-out-expo sm:p-10 lg:min-h-[420px]",
+                    active === i ? "border-fg/40" : "border-line",
                   )}
                 >
                   <div className="flex items-center justify-between">
@@ -81,15 +82,15 @@ export function EngineStory() {
                     </span>
                     <StepGlyph i={i} />
                   </div>
-                  <h3 id={`step-${s.id}-title`} className="mt-8 text-display-md font-semibold">
+                  <h3 id={`step-${s.id}-title`} className="display mt-8 text-display-md">
                     {s.title}
                   </h3>
-                  <p className="mt-2 font-serif text-[clamp(1.25rem,1.1rem+0.6vw,1.625rem)] italic text-fg-secondary">{s.kicker}</p>
+                  <p className="mt-2 text-[17px] font-medium text-fg-secondary">{s.kicker}</p>
                   <p className="mt-5 max-w-xl text-[15.5px] leading-relaxed text-fg-secondary">{s.body}</p>
                   <ul className="mt-8 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3">
                     {s.points.map((p) => (
                       <li key={p} className="flex items-start gap-2 bg-surface-1 p-4 text-[13px] leading-snug text-fg-secondary">
-                        <Icon name="check" size={14} className="mt-0.5 shrink-0 text-brand-violet-text" />
+                        <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-fg" />
                         {p}
                       </li>
                     ))}

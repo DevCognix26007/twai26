@@ -163,22 +163,23 @@ export function MarketPulse() {
     });
 
   return (
-    <section id="pulse" aria-labelledby="pulse-title" className="scroll-mt-20 py-24 sm:py-32">
+    <section id="pulse" aria-labelledby="pulse-title" className="scroll-mt-20 border-t border-line py-24 sm:py-32">
       <div className="container-site">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <SectionHeading
             className="lg:col-span-7"
             id="pulse-title"
+            index="03"
             eyebrow="Market pulse"
-            title="See who's *leading*, live."
-            lead="Six crypto majors rebased to zero at the start of the window, so performance compares fairly. Real Binance spot closes, redrawn whenever you open the page."
+            title="Who led the market this month."
+            lead="Six crypto majors rebased to zero at the start of the window, so a move in Solana and a move in Bitcoin compare fairly. Real Binance closes, drawn fresh on every visit."
           />
           <Reveal className="lg:col-span-5 lg:justify-self-end" delay={0.2}>
-            <div className="rounded-xl border border-line bg-surface-1/70 px-5 py-4 backdrop-blur">
+            <div className="border-l border-line pl-6">
               <p className="eyebrow">Leader · {range}</p>
               {leader ? (
                 <p className="mt-2 flex items-baseline gap-3">
-                  <span className="text-display-sm font-semibold">{ASSETS.find((a) => a.id === leader[0])!.label}</span>
+                  <span className="display text-display-sm">{ASSETS.find((a) => a.id === leader[0])!.label}</span>
                   <span className={cn("num text-[18px] font-medium", leader[1] >= 0 ? "text-bull" : "text-bear")}>
                     {leader[1] >= 0 ? "+" : ""}
                     {leader[1].toFixed(2)}%
@@ -192,7 +193,7 @@ export function MarketPulse() {
         </div>
 
         <Reveal y={36} duration={1.1}>
-          <div className="mt-14 overflow-hidden rounded-2xl border border-line bg-surface-1 shadow-lg">
+          <div className="mt-14 overflow-hidden rounded-xl border border-line bg-surface-1">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-6">
               <ul className="flex flex-wrap gap-1.5" aria-label="Toggle assets">
                 {ASSETS.map((a) => {
@@ -205,7 +206,7 @@ export function MarketPulse() {
                         aria-pressed={!off}
                         onClick={() => toggle(a.id)}
                         className={cn(
-                          "inline-flex h-8 items-center gap-2 rounded-pill border px-3 text-[12.5px] transition-[opacity,border-color,background-color] duration-base",
+                          "inline-flex h-8 items-center gap-2 rounded-md border px-3 text-[12.5px] transition-[opacity,border-color,background-color] duration-base",
                           off ? "border-line text-fg-muted opacity-60" : "border-line-strong bg-surface-2/60 text-fg",
                         )}
                       >

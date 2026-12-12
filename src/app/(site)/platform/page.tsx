@@ -13,16 +13,15 @@ export default function PlatformPage() {
     <>
       <PageHero
         eyebrow="Platform"
-        title="Eight specialists. *One* mind."
-        lead="TradingWave AI Core orchestrates eight agents, each owning one job end to end: data, strategy, simulation, execution, risk, research, portfolio and uptime."
+        title="Eight specialists, coordinated by one core."
+        lead="Each agent owns one job from start to finish: market data, strategy, simulation, execution, risk, research, portfolio and uptime. The core decides who works on what."
       >
-        <div className="flex flex-wrap gap-3">
-          <SiteButton href="/terminal" size="lg">Open the Command Centre</SiteButton>
-          <SiteButton href="#agents" size="lg" variant="outline" icon="arrowDown">See the architecture</SiteButton>
-        </div>
+        <SiteButton href="/terminal" size="lg">
+          Open the Command Centre
+        </SiteButton>
       </PageHero>
-      <Architecture />
-      <BigStatement text="Every agent reports a status derived from *real* subsystem health. Idle means idle. Not configured means not configured. Nothing is *simulated.*" />
+      <Architecture index="01" />
+      <BigStatement text="Every agent reports a status taken from the subsystem it runs. Idle means idle, and not configured means not configured. Nothing on the screen is simulated." />
       <AgentDeepDive />
       <FinalCta />
     </>

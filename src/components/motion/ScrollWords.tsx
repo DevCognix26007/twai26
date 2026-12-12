@@ -9,7 +9,7 @@ function Word({ children, progress, range, em }: { children: string; progress: M
   const opacity = useTransform(progress, range, [0.14, 1]);
   const y = useTransform(progress, range, [6, 0]);
   return (
-    <motion.span style={{ opacity, y }} className={cn("inline-block will-change-[opacity,transform]", em && "serif-em text-brand-violet-text")}>
+    <motion.span style={{ opacity, y }} className={cn("inline-block will-change-[opacity,transform]", em && "serif-em")}>
       {children}
     </motion.span>
   );
@@ -35,7 +35,7 @@ export function ScrollWords({ text, className, as: Tag = "p" }: { text: string; 
         <span aria-hidden>
           {words.map((t, i) =>
             reduce ? (
-              <span key={i} className={cn(t.em && "serif-em text-brand-violet-text")}>
+              <span key={i} className={cn(t.em && "serif-em")}>
                 {t.w}{" "}
               </span>
             ) : (

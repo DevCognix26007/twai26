@@ -6,8 +6,8 @@ import { parseEmphasis, plainText, splitChars } from "@/lib/motion/text";
 import { EASE_OUT_EXPO, useReduced } from "./useReduced";
 
 /**
- * Masked split-text reveal: each word (or character) rises out of a clip mask while
- * de-blurring, staggered, when the text scrolls into view. `*word*` renders as the
+ * Masked split-text reveal: each word (or character) rises out of a clip mask with a
+ * slight settle of rotation, staggered, when the text scrolls into view. `*word*` renders as the
  * serif-italic accent. Screen readers get the plain sentence once; the animated copy is aria-hidden.
  * Reduced motion: everything is shown at once with no movement.
  */
@@ -19,7 +19,7 @@ export function SplitText({
   emClassName = "serif-em",
   delay = 0,
   stagger,
-  duration = 1.1,
+  duration = 1.15,
   once = true,
   amount = 0.35,
   id,
@@ -38,18 +38,17 @@ export function SplitText({
 }) {
   const reduce = useReduced();
   const tokens = useMemo(() => parseEmphasis(text), [text]);
-  const step = stagger ?? (by === "char" ? 0.022 : 0.075);
+  const step = stagger ?? (by === "char" ? 0.018 : 0.045);
 
   const container: Variants = {
     hidden: {},
     show: { transition: { staggerChildren: reduce ? 0 : step, delayChildren: reduce ? 0 : delay } },
   };
   const piece: Variants = {
-    hidden: { y: "108%", opacity: 0, filter: "blur(10px)" },
+    hidden: { y: "105%", rotate: 2.5 },
     show: {
       y: "0%",
-      opacity: 1,
-      filter: "blur(0px)",
+      rotate: 0,
       transition: reduce ? { duration: 0 } : { duration, ease: EASE_OUT_EXPO },
     },
   };
@@ -71,18 +70,18 @@ export function SplitText({
               {by === "char" ? (
                 <span className={cn("inline-block whitespace-nowrap", t.em && emClassName)}>
                   {splitChars(t.text).map((c, j) => (
-                    <motion.span key={j} variants={piece} className="inline-block will-change-transform">
+                    <motion.span key={j} variants={piece} className="inline-block origin-bottom-left will-change-transform">
                       {c}
                     </motion.span>
                   ))}
                 </span>
               ) : (
-                <motion.span variants={piece} className={cn("inline-block will-change-transform", t.em && emClassName)}>
+                <motion.span variants={piece} className={cn("inline-block origin-bottom-left will-change-transform", t.em && emClassName)}>
                   {t.text}
                 </motion.span>
               )}
               {t.suffix ? (
-                <motion.span variants={piece} className="inline-block will-change-transform">
+                <motion.span variants={piece} className="inline-block origin-bottom-left will-change-transform">
                   {t.suffix}
                 </motion.span>
               ) : null}

@@ -64,11 +64,11 @@ export function TickerMarquee() {
   const dec = (s: string) => meta[s]?.priceDecimals ?? (tickers[s] && tickers[s]!.price < 1 ? 4 : 2);
 
   return (
-    <section aria-label="Live crypto prices from Binance" className="relative border-y border-line bg-surface-1/50">
+    <section aria-label="Live crypto prices from Binance" className="relative border-y border-line">
       {rows.length === 0 ? (
         <div className="flex h-14 items-center justify-center gap-3" role="status">
           <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-info" aria-hidden />
-          <span className="eyebrow">Connecting to Binance…</span>
+          <span className="label">Connecting to Binance</span>
         </div>
       ) : (
         <div className="fade-mask-x group flex h-14 items-center overflow-hidden motion-reduce:overflow-x-auto">

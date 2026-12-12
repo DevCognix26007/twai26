@@ -6,6 +6,7 @@ import { LogoMark, Wordmark } from "@/components/shell/Logo";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
 import { cn } from "@/components/ui/cn";
 import { Icon } from "@/components/ui/Icon";
+import { RollText } from "@/components/motion/RollText";
 import { GITHUB_URL } from "./content";
 import { SiteButton } from "./SiteButton";
 
@@ -62,12 +63,12 @@ export function SiteNav() {
                 href={l.href}
                 aria-current={path === l.href ? "page" : undefined}
                 className={cn(
-                  "relative rounded-pill px-3 py-2 text-[13.5px] transition-colors duration-fast hover:text-fg",
+                  "group/roll relative px-3 py-2 text-[14px] transition-colors duration-fast hover:text-fg",
                   path === l.href ? "text-fg" : "text-fg-secondary",
                 )}
               >
-                {l.label}
-                {path === l.href ? <span aria-hidden className="absolute inset-x-3 -bottom-px h-px bg-fg" /> : null}
+                <RollText>{l.label}</RollText>
+                {path === l.href ? <span aria-hidden className="absolute inset-x-3 bottom-0.5 h-px bg-fg" /> : null}
               </Link>
             </li>
           ))}
@@ -76,9 +77,9 @@ export function SiteNav() {
               href={GITHUB_URL}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex items-center gap-1 rounded-pill px-3 py-2 text-[13.5px] text-fg-secondary transition-colors duration-fast hover:text-fg"
+              className="inline-flex items-center gap-1 px-3 py-2 text-[14px] text-fg-secondary transition-colors duration-fast hover:text-fg"
             >
-              Open source
+              GitHub
               <Icon name="arrowUpRight" size={13} />
               <span className="sr-only"> on GitHub (opens in a new tab)</span>
             </a>
@@ -86,13 +87,13 @@ export function SiteNav() {
         </ul>
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
-          <SiteButton href="/terminal" size="sm" className="hidden sm:inline-flex">
-            Launch Terminal
+          <SiteButton href="/terminal" size="sm" className="hidden sm:inline-flex" icon={null}>
+            Open terminal
           </SiteButton>
           <button
             ref={btn}
             type="button"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-pill text-fg hover:bg-surface-2 md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-fg hover:bg-surface-2 md:hidden"
             aria-expanded={open}
             aria-controls="site-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -121,7 +122,7 @@ export function SiteNav() {
             </li>
           </ul>
           <SiteButton href="/terminal" className="mt-5 w-full">
-            Launch Terminal
+            Open terminal
           </SiteButton>
         </div>
       ) : null}

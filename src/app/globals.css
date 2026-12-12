@@ -13,12 +13,11 @@
   }
   body {
     @apply bg-bg font-sans text-fg antialiased;
-    font-feature-settings: "ss01", "cv11";
-    letter-spacing: -0.006em;
+    letter-spacing: -0.003em;
     min-height: 100dvh;
   }
   h1, h2, h3, h4 {
-    @apply font-display tracking-tight text-fg;
+    @apply font-sans tracking-tight text-fg;
     text-wrap: balance;
   }
   p {
@@ -52,7 +51,17 @@
   /* Editorial italic accent for display headlines. */
   .serif-em {
     @apply font-serif font-normal italic;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
+  }
+  /* Editorial display headline (Newsreader, optical sizing on). */
+  .display {
+    @apply font-serif font-normal text-fg;
+    font-optical-sizing: auto;
+    font-variation-settings: "opsz" 72;
+  }
+  /* Small section label: number + name, set in mono. */
+  .label {
+    @apply font-mono text-[12px] font-normal tracking-[0.02em] text-fg-muted;
   }
   /* Consistent page titles across the terminal. */
   .page-title {

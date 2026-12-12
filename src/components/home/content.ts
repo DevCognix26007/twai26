@@ -120,7 +120,7 @@ export const MARKETS = [
     label: "Foreign exchange",
     wordmark: "ECB",
     feed: "Reference rates · via Frankfurter",
-    body: "European Central Bank daily fixings for majors and INR crosses. Shown as reference rates — informational, not tradable quotes.",
+    body: "European Central Bank daily fixings for majors and INR crosses. Shown as reference rates for information. They are not tradable quotes.",
     tags: ["EUR/USD", "USD/INR", "GBP/USD", "USD/JPY"],
   },
   {
@@ -135,11 +135,11 @@ export const MARKETS = [
 
 export const PRINCIPLES = [
   {
-    title: "No fake data",
-    body: "Every price comes from Binance, the ECB or your broker. If a feed is down you see connecting, stale or unreachable — never a made-up number.",
+    title: "Real data only",
+    body: "Every price comes from Binance, the ECB or your broker. If a feed drops, the screen says connecting, stale or unreachable. It never fills the gap with a guess.",
   },
   {
-    title: "Live orders off by default",
+    title: "Paper by default",
     body: "Live order placement stays disabled until the server is explicitly configured for it. Paper is the default for everything.",
   },
   {
@@ -147,7 +147,7 @@ export const PRINCIPLES = [
     body: "Broker credentials live in server environment variables and HTTP-only sessions. The status API reports booleans only.",
   },
   {
-    title: "Risk before return",
+    title: "Risk checks on every order",
     body: "Order and position caps, a daily loss limit and a kill switch are enforced before any order is accepted.",
   },
 ] as const;
@@ -182,8 +182,8 @@ export const SECURITY_ITEMS = [
 ] as const;
 
 export const VALUES = [
-  { t: "Truth over theatre", d: "A blank chart beats a fake one. When a feed is down we say so." },
-  { t: "Discipline is a feature", d: "Limits, paper-first defaults and a kill switch are product, not fine print." },
+  { t: "Show the truth", d: "A blank chart is better than an invented one. When a feed is down, the screen says so." },
+  { t: "Make discipline the default", d: "Limits, paper trading first and a kill switch are part of the product, built in from day one." },
   { t: "Built for India, open to the world", d: "NSE, BSE and MCX alongside global crypto and FX, deployed close to Mumbai." },
-  { t: "Craft in every pixel", d: "Calm typography, honest motion and a terminal that feels as good as it works." },
+  { t: "Sweat the details", d: "Readable numbers, quiet motion and a terminal that is pleasant to use for eight hours straight." },
 ] as const;

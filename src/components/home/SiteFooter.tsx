@@ -51,7 +51,7 @@ export function SiteFooter() {
             <Wordmark />
           </Link>
           <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-fg-secondary">
-            One AI core. Eight agents. One engine for research, paper trading and live execution — on real market data only.
+            An AI core and eight specialist agents for research, paper trading and live execution on real market data.
           </p>
         </div>
         {COLS.map((c) => (
@@ -75,11 +75,6 @@ export function SiteFooter() {
             </ul>
           </div>
         ))}
-      </div>
-      <div aria-hidden className="container-site select-none overflow-hidden">
-        <p className="outline-text whitespace-nowrap text-center font-semibold leading-[0.8] tracking-[-0.06em] [font-size:clamp(4rem,17vw,16rem)]">
-          TradingWave
-        </p>
       </div>
       <div className="container-site">
         <LegalFooter className="px-0 sm:px-0" />

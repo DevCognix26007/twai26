@@ -115,7 +115,7 @@ export function LiveChartCard() {
     : null;
 
   return (
-    <section aria-labelledby="live-chart-title" className="relative overflow-hidden rounded-2xl border border-line bg-surface-1/80 shadow-lg backdrop-blur-xl">
+    <section aria-labelledby="live-chart-title" className="relative h-full overflow-hidden rounded-xl border border-line bg-surface-1">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-5">
         <Tabs
           idBase="hero-asset"
@@ -170,7 +170,7 @@ export function LiveChartCard() {
             <>
               <StatusDot state="idle" label="ECB reference · not tradable" />
               <span className="num text-[11px] text-fg-muted">
-                {fxLast ? `fixing of ${tzFormatter("UTC", { day: "2-digit", month: "short", year: "numeric" })(fxLast.time as never)}` : "fixing —"}
+                {fxLast ? `fixing of ${tzFormatter("UTC", { day: "2-digit", month: "short", year: "numeric" })(fxLast.time as never)}` : "fixing pending"}
               </span>
             </>
           ) : (
@@ -201,7 +201,7 @@ export function LiveChartCard() {
           <div role="alert" className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
             <p className="text-[15px] font-medium text-fg">{isFx ? "ECB rates are unreachable right now" : "Binance is unreachable right now"}</p>
             <p className="max-w-sm text-[13px] text-fg-secondary">
-              {load.message}. No placeholder data is shown — we&apos;ll only draw real prices.
+              {load.message}. We only draw real prices, so the chart stays empty until the source responds.
             </p>
             <Button size="sm" variant="outline" icon="refresh" onClick={() => setReload((n) => n + 1)}>
               Retry

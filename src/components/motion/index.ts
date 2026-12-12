@@ -11,3 +11,5 @@ export { ScrollWords } from "./ScrollWords";
 export { Spotlight } from "./Spotlight";
 export { TextScramble } from "./TextScramble";
 export { SmoothScroll } from "./SmoothScroll";
+export { RollText } from "./RollText";
+export { Odometer } from "./Odometer";
