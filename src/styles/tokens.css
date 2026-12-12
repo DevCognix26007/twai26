@@ -1,0 +1,183 @@
+/*
+ * Paper & Ink — TradingWave design tokens.
+ * Light (warm paper, near-black ink) is the default; dark is deep ink, never neon.
+ * Quantum Violet is the single brand accent. Aqua / Lime are reserved for market
+ * semantics and sparing highlights.
+ * Every colour is an "R G B" triplet so Tailwind can apply alpha: rgb(var(--x) / 0.5).
+ * Text/surface pairs are checked for WCAG 2.2 AA by tests/unit/contrast.test.ts.
+ */
+:root {
+  /* Brand (theme-invariant hues) */
+  --brand-violet: 124 77 255;   /* Quantum Violet */
+  --brand-aqua: 0 200 170;      /* Aurora Aqua (sparing) */
+  --brand-lime: 160 220 80;     /* Lime (sparing) */
+
+  /* Radii — soft, never bubbly */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 22px;
+  --radius-2xl: 28px;
+  --radius-pill: 999px;
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Motion */
+  --motion-fast: 140ms;
+  --motion-base: 220ms;
+  --motion-slow: 420ms;
+  --motion-flash: 900ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1.2);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --sidebar-w: 240px;
+  --topbar-h: 60px;
+  --bottomnav-h: 64px;
+  --site-max: 1320px;
+  --site-gutter: clamp(20px, 4vw, 48px);
+}
+
+/* ---------- Light (default) ---------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: 250 250 247;            /* warm paper #FAFAF7 */
+  --surface-1: 255 255 255;
+  --surface-2: 245 245 241;
+  --surface-3: 237 236 231;
+  --surface-inverse: 14 14 16;
+
+  --text-primary: 14 14 16;     /* ink */
+  --text-secondary: 66 65 61;
+  --text-muted: 98 96 91;
+  --text-inverse: 250 250 247;
+  --text-on-brand: 255 255 255;
+
+  --border: 229 228 222;        /* hairline */
+  --border-strong: 208 206 198;
+
+  /* Brand as text/fill tuned for this theme */
+  --brand-primary: 98 44 214;
+  --brand-primary-hover: 82 32 184;
+  --brand-violet-text: 99 46 214;
+  --brand-aqua-text: 0 110 96;
+  --brand-lime-text: 60 100 10;
+
+  /* Semantic */
+  --bullish: 0 120 72;
+  --bearish: 196 30 58;
+  --warning: 140 84 0;
+  --neutral: 84 86 96;
+  --info: 30 80 200;
+  --bullish-bg: 0 150 90;
+  --bearish-bg: 220 38 70;
+
+  /* Agent identities (muted, ink-friendly) */
+  --agent-core: 99 46 214;
+  --agent-market: 0 110 96;
+  --agent-strategy: 126 40 200;
+  --agent-backtest: 30 80 200;
+  --agent-execution: 60 100 10;
+  --agent-risk: 186 28 96;
+  --agent-research: 4 104 156;
+  --agent-portfolio: 128 76 14;
+  --agent-system: 70 60 196;
+
+  --focus-ring: 98 44 214;
+
+  --shadow-sm: 0 1px 2px rgb(20 18 10 / 0.04);
+  --shadow-md: 0 1px 2px rgb(20 18 10 / 0.04), 0 8px 24px -8px rgb(20 18 10 / 0.08);
+  --shadow-lg: 0 2px 4px rgb(20 18 10 / 0.04), 0 24px 64px -16px rgb(20 18 10 / 0.14);
+  --glow-violet: 0 0 0 1px rgb(98 44 214 / 0.18), 0 8px 24px -8px rgb(98 44 214 / 0.22);
+  --glow-aqua: 0 0 0 1px rgb(0 110 96 / 0.2), 0 6px 18px -8px rgb(0 110 96 / 0.12);
+
+  /* Architecture tiers (from the product diagram): navy core, forest engine */
+  --tier-core: 19 37 72;
+  --tier-core-2: 36 64 120;
+  --tier-engine: 18 70 54;
+  --tier-engine-2: 30 110 84;
+  --tier-on: 246 247 250;
+  --tier-on-muted: 196 208 230;
+
+  --grid-line: 14 14 16;
+  --grid-alpha: 0.05;
+  --aurora-a: 0.07;
+  --grain-opacity: 0.035;
+}
+
+/* ---------- Dark (deep ink) ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: 10 10 11;               /* deep ink #0A0A0B */
+  --surface-1: 17 17 19;
+  --surface-2: 24 24 27;
+  --surface-3: 33 33 37;
+  --surface-inverse: 237 237 233;
+
+  --text-primary: 237 237 233;
+  --text-secondary: 176 175 169;
+  --text-muted: 142 141 136;
+  --text-inverse: 14 14 16;
+  --text-on-brand: 255 255 255;
+
+  --border: 36 36 40;
+  --border-strong: 54 54 60;
+
+  --brand-primary: 112 56 228;
+  --brand-primary-hover: 98 44 206;
+  --brand-violet-text: 180 160 255;
+  --brand-aqua-text: 70 215 190;
+  --brand-lime-text: 180 230 110;
+
+  --bullish: 64 205 140;
+  --bearish: 255 120 130;
+  --warning: 240 180 90;
+  --neutral: 150 156 170;
+  --info: 120 170 255;
+  --bullish-bg: 64 205 140;
+  --bearish-bg: 255 120 130;
+
+  --agent-core: 180 160 255;
+  --agent-market: 70 215 190;
+  --agent-strategy: 210 165 255;
+  --agent-backtest: 120 170 255;
+  --agent-execution: 180 230 110;
+  --agent-risk: 255 140 190;
+  --agent-research: 100 195 240;
+  --agent-portfolio: 235 200 100;
+  --agent-system: 165 175 255;
+
+  --focus-ring: 180 160 255;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.5), 0 32px 80px -24px rgb(0 0 0 / 0.7);
+  --glow-violet: 0 0 0 1px rgb(124 77 255 / 0.3), 0 8px 28px -8px rgb(124 77 255 / 0.35);
+  --glow-aqua: 0 0 0 1px rgb(70 215 190 / 0.25), 0 6px 20px -8px rgb(70 215 190 / 0.2);
+
+  --tier-core: 24 44 86;
+  --tier-core-2: 52 84 150;
+  --tier-engine: 20 72 56;
+  --tier-engine-2: 36 124 94;
+  --tier-on: 246 247 250;
+  --tier-on-muted: 190 204 228;
+
+  --grid-line: 255 255 255;
+  --grid-alpha: 0.045;
+  --aurora-a: 0.12;
+  --grain-opacity: 0.05;
+}
