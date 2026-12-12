@@ -52,6 +52,7 @@
 /* ---------- Light (default) ---------- */
 :root,
 [data-theme="light"] {
+  --wave-stroke: 61 22 88;
   color-scheme: light;
 
   --bg: 248 246 241;            /* warm paper #FAFAF7 */
@@ -120,6 +121,7 @@
 
 /* ---------- Dark (deep ink) ---------- */
 [data-theme="dark"] {
+  --wave-stroke: 214 190 255;
   color-scheme: dark;
 
   --bg: 14 14 13;               /* deep ink #0A0A0B */

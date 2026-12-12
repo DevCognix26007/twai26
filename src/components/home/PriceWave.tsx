@@ -54,8 +54,8 @@ export function PriceWave() {
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
           <defs>
             <linearGradient id="wave-fill" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor="rgb(var(--brand-violet))" stopOpacity="0.14" />
-              <stop offset="100%" stopColor="rgb(var(--brand-violet))" stopOpacity="0" />
+              <stop offset="0%" stopColor="rgb(var(--wave-stroke))" stopOpacity="0.10" />
+              <stop offset="100%" stopColor="rgb(var(--wave-stroke))" stopOpacity="0" />
             </linearGradient>
           </defs>
           <motion.path
@@ -68,8 +68,8 @@ export function PriceWave() {
           <motion.path
             d={geo.d}
             fill="none"
-            stroke="rgb(var(--text-primary))"
-            strokeWidth="1.5"
+            stroke="rgb(var(--wave-stroke))"
+            strokeWidth="2"
             vectorEffect="non-scaling-stroke"
             strokeLinejoin="round"
             initial={{ pathLength: reduce ? 1 : 0 }}
@@ -87,8 +87,8 @@ export function PriceWave() {
           transition={{ duration: reduce ? 0 : 0.8, delay: reduce ? 0 : 2.5 }}
         >
           <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inset-0 animate-ping rounded-full bg-fg opacity-30 motion-reduce:hidden" />
-            <span className="relative h-2.5 w-2.5 rounded-full bg-fg" />
+            <span className="absolute inset-0 animate-ping rounded-full bg-[rgb(var(--wave-stroke))] opacity-30 motion-reduce:hidden" />
+            <span className="relative h-2.5 w-2.5 rounded-full bg-[rgb(var(--wave-stroke))]" />
           </span>
         </motion.div>
       ) : null}

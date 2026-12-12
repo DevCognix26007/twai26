@@ -1,3 +1,4 @@
+import { DrawLine } from "@/components/motion/DrawLine";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
 import { cn } from "@/components/ui/cn";
@@ -28,7 +29,9 @@ export function SectionHeading({
           <span>{eyebrow}</span>
         </p>
       </Reveal>
-      <SplitText as="h2" id={id} text={title} className="display mt-5 text-display-lg" />
+      <DrawLine origin={align === "center" ? "center" : "start"} duration={1.6} className="mt-4 max-w-[46rem] bg-line" />
+      <SplitText as="h2" id={id} text={title} className="display mt-6 text-display-lg"
+        stagger={0.055} />
       {lead ? (
         <Reveal delay={0.15} y={12}>
           <p className={cn("mt-6 max-w-2xl text-lead text-fg-secondary", align === "center" && "mx-auto")}>{lead}</p>
