@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { cn } from "@/components/ui/cn";
 import { AGENT_DETAIL, AGENT_ORDER, AGENT_POINTS } from "@/components/home/content";
 import { TextLink } from "./Buttons";
-import { IndexLabel, MaskLines, Rise, RollNumber, Rule } from "./motion";
+import { IndexLabel, MaskLines, Rise, RiseNumber, Rule } from "./motion";
 
 /**
  * Platform index: a sticky list of the eight agents on the left (active one in signal blue as
@@ -62,7 +62,7 @@ export function AgentIndex() {
                 <article key={id} id={`agent-${id}`} aria-labelledby={`agent-${id}-name`} className="scroll-mt-28 pb-24 last:pb-0 lg:pb-36">
                   <Rule />
                   <div className="flex items-baseline justify-between pt-6">
-                    <RollNumber value={String(i + 1).padStart(2, "0")} className="mk-mono text-[clamp(48px,4vw,72px)] leading-none tracking-[-0.04em]" />
+                    <RiseNumber value={String(i + 1).padStart(2, "0")} className="mk-mono text-[clamp(48px,4vw,72px)] leading-none tracking-[-0.04em]" />
                     <p className="mk-label mk-muted">{a.role}</p>
                   </div>
                   <Rise y={18}>

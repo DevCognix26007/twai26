@@ -67,9 +67,18 @@ export function Cursor() {
       shown = false;
       el.style.opacity = "0";
     };
+    // A parked pointer should not leave a dot floating over the page while it scrolls past:
+    // hide on scroll and bring it back on the next real pointer move.
+    const onScroll = () => {
+      if (!shown) return;
+      shown = false;
+      el.style.opacity = "0";
+    };
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("pointerleave", onLeave);
     return () => {
+      window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
       root.classList.remove("mk-cursor-on");
       window.removeEventListener("pointermove", onMove);

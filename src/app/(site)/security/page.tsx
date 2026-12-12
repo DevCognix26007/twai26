@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PRINCIPLES, SECURITY_ITEMS } from "@/components/home/content";
 import { TextLink } from "@/components/marketing/Buttons";
 import { FinalCta } from "@/components/marketing/FinalCta";
-import { IndexLabel, MaskLines, Rise, RollNumber, Rule } from "@/components/marketing/motion";
+import { IndexLabel, MaskLines, Rise, RiseNumber, Rule } from "@/components/marketing/motion";
 import { PageHero } from "@/components/marketing/PageHero";
 import { GITHUB_URL } from "@/components/home/content";
 
@@ -28,7 +28,7 @@ export default function SecurityPage() {
               <li key={s.t}>
                 <Rule delay={(i % 3) * 0.1} />
                 <Rise delay={(i % 3) * 0.08} y={16}>
-                  <RollNumber value={String(i + 1).padStart(2, "0")} className="mk-mono mt-6 text-[clamp(44px,4vw,64px)] leading-none tracking-[-0.04em]" />
+                  <RiseNumber value={String(i + 1).padStart(2, "0")} className="mk-mono mt-6 text-[clamp(44px,4vw,64px)] leading-none tracking-[-0.04em]" />
                   <h3 className="mt-8 text-[24px] font-medium leading-[1.1] tracking-[-0.03em]">{s.t}</h3>
                   <p className="mk-small mk-muted mt-4 max-w-[40ch]">{s.d}</p>
                 </Rise>

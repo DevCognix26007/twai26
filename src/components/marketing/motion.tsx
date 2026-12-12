@@ -1,7 +1,8 @@
 "use client";
 import { motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { createElement, Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createElement, Fragment, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { cn } from "@/components/ui/cn";
+import { LIT_MIN_DISPLAY } from "./palette";
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
 export const EASE_IO = [0.65, 0, 0.35, 1] as const;
@@ -54,7 +55,7 @@ export function MaskLines({
 
   const content = (
     <>
-      <span className="sr-only">{lines.join(" ")}</span>
+      <span className="mk-roll-dup sr-only select-none">{lines.join(" ")}</span>
       <span ref={ref} aria-hidden className="block">
         {lines.map((line, li) => (
           <span key={li} className={cn("block overflow-hidden pb-[0.12em] -mb-[0.12em]", lineClassName)}>
@@ -118,42 +119,46 @@ export function Rise({ children, delay = 0, className, play, y = 24 }: { childre
   );
 }
 
-/** One digit that rolls up a 0-9 column to its value. */
-function RollDigit({ d, go, delay }: { d: number; go: boolean; delay: number }) {
-  return (
-    <span className="relative inline-block h-[1.4em] overflow-hidden align-top" aria-hidden>
-      <motion.span
-        className="flex flex-col"
-        initial={{ y: "0em" }}
-        animate={go ? { y: `${-d * 1.4}em` } : undefined}
-        transition={{ duration: 1.1, ease: EASE, delay }}
-      >
-        {Array.from({ length: 10 }, (_, i) => (
-          <span key={i} className="block h-[1.4em]">
-            {i}
-          </span>
-        ))}
-      </motion.span>
-    </span>
-  );
-}
-
-/** Rolling number (e.g. "01"): each digit spins up to its value on enter. */
-export function RollNumber({ value, className, delay = 0 }: { value: string; className?: string; delay?: number }) {
+/**
+ * Index number reveal (e.g. "03"): the final number is always the text, so it never shows
+ * wrong digits and reads correctly without JS. Once in view it rises once through a masked
+ * line (translateY 100% to 0). The hidden start state only applies after hydration
+ * (`data-armed`), and reduced motion skips it entirely (CSS in globals.css).
+ */
+export function RiseNumber({ value, className, delay = 0 }: { value: string; className?: string; delay?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const go = useInView(ref, { once: true, margin: "0px 0px -8% 0px" });
+  const [state, setState] = useState<"static" | "armed" | "in">("static");
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver === "undefined") return;
+    // Already on screen or scrolled past: show it settled, no animation needed.
+    const r = el.getBoundingClientRect();
+    if (r.bottom < 0) return setState("in");
+    setState("armed");
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting || e.boundingClientRect.bottom < 0)) {
+          setState("in");
+          io.disconnect();
+        }
+      },
+      { threshold: 0 },
+    );
+    io.observe(el);
+    // Safety net: never leave a number hidden.
+    const t = window.setTimeout(() => {
+      const b = el.getBoundingClientRect();
+      if (b.top < window.innerHeight) setState("in");
+    }, 2500);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(t);
+    };
+  }, []);
   return (
-    <span ref={ref} className={cn("inline-flex tabular-nums", className)}>
-      <span className="sr-only">{value}</span>
-      {Array.from(value).map((c, i) =>
-        /\d/.test(c) ? (
-          <RollDigit key={i} d={Number(c)} go={go} delay={delay + i * 0.08} />
-        ) : (
-          <span key={i} aria-hidden>
-            {c}
-          </span>
-        ),
-      )}
+    <span ref={ref} className={cn("mk-rise-num tabular-nums", className)} data-state={state}>
+      <span style={delay ? { transitionDelay: `${delay}s` } : undefined}>{value}</span>
     </span>
   );
 }
@@ -165,7 +170,7 @@ export function IndexLabel({ index, children, className }: { index?: string; chi
       <span aria-hidden className="inline-block h-[6px] w-[6px] bg-signal" />
       {index ? (
         <>
-          <RollNumber value={index} />
+          <RiseNumber value={index} />
           <span aria-hidden>/</span>
         </>
       ) : null}
@@ -190,8 +195,8 @@ export function Rule({ className, delay = 0, vertical = false }: { className?: s
   );
 }
 
-function LitWord({ word, progress, range }: { word: string; progress: MotionValue<number>; range: [number, number] }) {
-  const opacity = useTransform(progress, range, [0.18, 1]);
+function LitWord({ word, progress, range, min }: { word: string; progress: MotionValue<number>; range: [number, number]; min: number }) {
+  const opacity = useTransform(progress, range, [min, 1]);
   return (
     <motion.span style={{ opacity }} className="will-change-[opacity]">
       {word}
@@ -199,11 +204,29 @@ function LitWord({ word, progress, range }: { word: string; progress: MotionValu
   );
 }
 
-/** Scroll-lit copy: each word goes from 18% to full as the block moves through the viewport. */
-export function ScrollLit({ text, as = "p", className, offset = ["start 0.85", "end 0.5"] }: { text: string; as?: Tag; className?: string; offset?: [string, string] }) {
+/**
+ * Scroll-lit copy: each word goes from `min` opacity to full as the block moves through the
+ * viewport. `min` is 0.25 for large display text; use 0.55 or more for small text so it stays
+ * readable at rest. `target` lets a pinned parent drive the progress.
+ */
+export function ScrollLit({
+  text,
+  as = "p",
+  className,
+  offset = ["start 0.85", "end 0.5"],
+  min = LIT_MIN_DISPLAY,
+  target,
+}: {
+  text: string;
+  as?: Tag;
+  className?: string;
+  offset?: [string, string];
+  min?: number;
+  target?: RefObject<HTMLElement | null>;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   // motion's offset type is a template-literal union; our strings follow it.
-  const { scrollYProgress } = useScroll({ target: ref, offset: offset as never });
+  const { scrollYProgress } = useScroll({ target: target ?? ref, offset: offset as never });
   const words = useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
   const reduce = useReducedMotion();
   if (reduce)
@@ -218,11 +241,11 @@ export function ScrollLit({ text, as = "p", className, offset = ["start 0.85", "
         as,
         { className },
         <>
-          <span className="sr-only">{text}</span>
+          <span className="mk-roll-dup sr-only select-none">{text}</span>
           <span aria-hidden>
             {words.map((w, i) => (
               <Fragment key={i}>
-                <LitWord word={w} progress={scrollYProgress} range={[i / words.length, Math.min(1, (i + 2) / words.length)]} />{" "}
+                <LitWord word={w} min={min} progress={scrollYProgress} range={[i / words.length, Math.min(1, (i + 2) / words.length)]} />{" "}
               </Fragment>
             ))}
           </span>

@@ -17,11 +17,11 @@ export function Hero() {
   const ready = delay !== null;
   const d = delay ?? 0;
   const { scrollYProgress } = useScroll({ target: wrap, offset: ["start start", "end end"] });
-  const opacity = useTransform(scrollYProgress, [0.1, 0.48], [1, 0]);
+  const opacity = useTransform(scrollYProgress, [0.12, 1], [1, 0.14]);
   const y = useTransform(scrollYProgress, [0, 1], [0, -90]);
 
   return (
-    <section ref={wrap} aria-labelledby="hero-title" className="mk-dark relative h-[165svh] motion-reduce:h-[100svh]">
+    <section ref={wrap} aria-labelledby="hero-title" className="mk-dark relative h-[145svh] motion-reduce:h-[100svh]">
       <div className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden">
         {ready ? <WaveField convergeRef={wrap} bloomDelay={d * 1000} horizon={0.66} horizonMobile={0.74} focus={0.6} /> : null}
         <motion.div style={{ opacity, y }} className="relative z-10 flex h-full flex-col">

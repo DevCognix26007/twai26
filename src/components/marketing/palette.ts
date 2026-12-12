@@ -10,3 +10,8 @@ export const SIGNAL = "#2E37FF";
 export const SIGNAL_SOFT = "#7A80FF";
 /** Secondary text is the section foreground at this opacity (.mk-muted). */
 export const MUTED_ALPHA = 0.68;
+/** Stronger secondary text for step descriptions that must read at rest (.mk-secondary). */
+export const SECONDARY_ALPHA = 0.8;
+/** Scroll-lit words at rest: display text (large, 3:1 target) and the /about statements. */
+export const LIT_MIN_DISPLAY = 0.25;
+export const LIT_MIN_STATEMENT = 0.45;

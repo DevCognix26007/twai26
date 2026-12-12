@@ -6,8 +6,10 @@ import { WaveField } from "./WaveField";
 /** Inner-page hero: ink, faint wave field, masked headline, short lead. */
 export function PageHero({ label, lines, lead, children }: { label: string; lines: string[]; lead?: string; children?: ReactNode }) {
   return (
-    <section aria-labelledby="page-title" className="mk-dark relative flex min-h-[88svh] flex-col overflow-hidden">
-      <WaveField intensity={0.8} opacity={0.55} horizon={0.6} focus={0.62} lines={60} />
+    <section aria-labelledby="page-title" className="mk-dark relative flex min-h-[min(72svh,760px)] flex-col overflow-hidden">
+      <WaveField intensity={0.7} opacity={0.5} horizon={0.6} focus={0.62} lines={60} />
+      {/* Scrim: ink fades in from the left and bottom so the copy stays AA over the field. */}
+      <div aria-hidden className="mk-hero-scrim pointer-events-none absolute inset-0" />
       <div className="mk-wrap relative flex flex-1 flex-col pb-14 pt-[clamp(132px,20vh,200px)] lg:pb-20">
         <Rise y={12}>
           <p className="mk-label mk-muted flex items-center gap-3">

@@ -47,18 +47,21 @@ export function Engine() {
   useMotionValueEvent(scrollYProgress, "change", (p) => setStep(stepAt(p, 3)));
 
   return (
-    <section aria-labelledby="engine-title" className="mk-light">
-      <div className="mk-wrap pt-[clamp(104px,11vw,208px)]">
+    <section aria-label="The engine" className="mk-light">
+      {/* Mobile, tablet and reduced motion: the heading sits above the stacked steps. */}
+      <div className="mk-wrap pt-[clamp(104px,11vw,208px)] lg:hidden motion-reduce:lg:block">
         <IndexLabel index="03">The engine</IndexLabel>
-        <MaskLines id="engine-title" lines={["From idea to order", "on one engine."]} className="mk-display mk-h2 mt-8" />
+        <MaskLines lines={["From idea to order", "on one engine."]} className="mk-display mk-h2 mt-8" />
       </div>
 
-      {/* Desktop: pinned three-step stage. */}
-      <div ref={pin} className="relative mt-16 hidden h-[300svh] lg:block motion-reduce:lg:hidden">
-        <div className="sticky top-0 flex h-[100svh] items-center">
+      {/* Desktop: pinned three-step stage. Heading, stage word and step copy share every frame. */}
+      <div ref={pin} className="relative hidden h-[240svh] lg:block motion-reduce:lg:hidden">
+        <div className="sticky top-0 flex h-[100svh] items-center pb-[clamp(24px,4vh,48px)] pt-[clamp(88px,11vh,120px)]">
           <div className="mk-wrap mk-grid w-full items-center">
             <div className="col-span-7">
-              <div className="flex items-center gap-6">
+              <IndexLabel index="03">The engine</IndexLabel>
+              <MaskLines lines={["From idea to order", "on one engine."]} className="mk-display mt-6 text-[clamp(2.5rem,0.8rem+3.6vw,5rem)]" />
+              <div className="mt-[clamp(28px,5vh,56px)] flex items-center gap-6">
                 {STAGE.map((_, i) => (
                   <button
                     key={i}
@@ -80,12 +83,12 @@ export function Engine() {
                   </button>
                 ))}
               </div>
-              <div className="relative mt-8 h-[clamp(110px,11vw,215px)] overflow-hidden" aria-live="off">
+              <div className="relative mt-6 h-[clamp(96px,min(9vw,17vh),180px)] overflow-hidden" aria-live="off">
                 <AnimatePresence initial={false} mode="popLayout">
                   <motion.p
                     key={step}
                     aria-hidden
-                    className="absolute inset-x-0 top-0 text-[clamp(100px,10.5vw,205px)] font-medium leading-[0.92] tracking-[-0.055em]"
+                    className="absolute inset-x-0 top-0 text-[clamp(88px,min(8.6vw,16.4vh),172px)] font-medium leading-[0.92] tracking-[-0.055em]"
                     initial={{ y: "100%" }}
                     animate={{ y: "0%" }}
                     exit={{ y: "-100%" }}
@@ -96,7 +99,7 @@ export function Engine() {
                 </AnimatePresence>
               </div>
             </div>
-            <div className="col-span-5 col-start-8 min-h-[460px]">
+            <div className="col-span-5 col-start-8 min-h-[440px]">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={step}

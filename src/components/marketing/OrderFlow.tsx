@@ -3,7 +3,6 @@ import { useInView } from "motion/react";
 import { useRef } from "react";
 import { cn } from "@/components/ui/cn";
 import { ORDER_FLOW } from "@/components/home/content";
-import { Rise } from "./motion";
 
 /**
  * Order flow: five stations on one hairline; a small signal pulse travels the line on a loop
@@ -26,14 +25,12 @@ export function OrderFlow({ tone = "light", title = "Order flow" }: { tone?: "li
           </div>
         </div>
         <ol className="relative grid grid-cols-5 gap-8">
-          {ORDER_FLOW.map((s, i) => (
+          {ORDER_FLOW.map((s) => (
             <li key={s.k}>
               <span aria-hidden className={cn("block h-[13px] w-[13px] rounded-full border", node)} />
-              <Rise delay={i * 0.08} y={14}>
-                <p className="mk-label mk-muted mt-7">{s.k}</p>
-                <p className="mt-3 text-[22px] font-medium tracking-[-0.03em]">{s.t}</p>
-                <p className="mk-small mk-muted mt-3 max-w-[30ch]">{s.d}</p>
-              </Rise>
+              <p className="mk-label mk-muted mt-7">{s.k}</p>
+              <p className="mt-3 text-[22px] font-medium tracking-[-0.03em]">{s.t}</p>
+              <p className="mk-small mk-secondary mt-3 max-w-[30ch]">{s.d}</p>
             </li>
           ))}
         </ol>
@@ -53,7 +50,7 @@ export function OrderFlow({ tone = "light", title = "Order flow" }: { tone?: "li
               <div>
                 <p className="mk-label mk-muted">{s.k}</p>
                 <p className="mt-2 text-[22px] font-medium tracking-[-0.03em]">{s.t}</p>
-                <p className="mk-small mk-muted mt-2 max-w-[44ch]">{s.d}</p>
+                <p className="mk-small mk-secondary mt-2 max-w-[44ch]">{s.d}</p>
               </div>
             </li>
           ))}

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { contrastRatio, parseTriplet, type RGB } from "@/lib/a11y/contrast";
-import { BONE, INK, MUTED_ALPHA, SIGNAL, SIGNAL_SOFT } from "@/components/marketing/palette";
+import { BONE, INK, LIT_MIN_STATEMENT, MUTED_ALPHA, SECONDARY_ALPHA, SIGNAL, SIGNAL_SOFT } from "@/components/marketing/palette";
 import { clamp01, createNoise2D, fitFontSize, pinProgress, smooth, stepAt } from "@/lib/marketing/noise";
 
 const hex = (h: string): RGB => {
@@ -25,6 +25,15 @@ describe("marketing palette (Ink / Bone / Signal), WCAG AA", () => {
     // Nav links and small labels use bone at 70%.
     expect(contrastRatio(over(bone, ink, 0.7), ink)).toBeGreaterThanOrEqual(4.5);
   });
+  it("order-flow secondary text (.mk-secondary) clears 4.5:1 on both", () => {
+    expect(contrastRatio(over(bone, ink, SECONDARY_ALPHA), ink)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(over(ink, bone, SECONDARY_ALPHA), bone)).toBeGreaterThanOrEqual(4.5);
+  });
+  it("scroll-lit statements on /about stay at 3:1 (large text) at rest", () => {
+    expect(contrastRatio(over(ink, bone, LIT_MIN_STATEMENT), bone)).toBeGreaterThanOrEqual(3);
+    const about = readFileSync(join(__dirname, "../../src/app/(site)/about/page.tsx"), "utf8");
+    expect(about).toContain(`min={${LIT_MIN_STATEMENT}}`);
+  });
   it("focus rings reach 3:1 against their section", () => {
     expect(contrastRatio(hex(SIGNAL), bone)).toBeGreaterThanOrEqual(3);
     expect(contrastRatio(hex(SIGNAL_SOFT), ink)).toBeGreaterThanOrEqual(3);
@@ -36,6 +45,7 @@ describe("marketing palette (Ink / Bone / Signal), WCAG AA", () => {
     const css = readFileSync(join(__dirname, "../../src/app/globals.css"), "utf8");
     for (const v of [INK, BONE, SIGNAL]) expect(css).toContain(v);
     expect(css).toContain(`rgb(var(--mk-line) / ${MUTED_ALPHA})`);
+    expect(css).toContain(`rgb(var(--mk-line) / ${SECONDARY_ALPHA})`);
   });
 });
 

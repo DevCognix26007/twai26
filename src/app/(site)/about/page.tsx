@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { GITHUB_URL, VALUES } from "@/components/home/content";
 import { PrimaryCta, TextLink } from "@/components/marketing/Buttons";
-import { IndexLabel, MaskLines, Rise, RollNumber, ScrollLit } from "@/components/marketing/motion";
+import { IndexLabel, MaskLines, Rise, RiseNumber, ScrollLit } from "@/components/marketing/motion";
 import { PageHero } from "@/components/marketing/PageHero";
 
 export const metadata: Metadata = {
@@ -12,7 +12,16 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageHero label="About" lines={["We build trading tools", "that tell the truth."]} />
+      <PageHero
+        label="About"
+        lines={["We build trading tools", "that tell the truth."]}
+        lead="TradingWave AI is an open-source AI trading desk for crypto, FX and Indian markets, designed in India and deployed close to Mumbai."
+      >
+        <TextLink href="/terminal">Open the terminal</TextLink>
+        <TextLink href={GITHUB_URL} external>
+          Read the source
+        </TextLink>
+      </PageHero>
       <section aria-labelledby="values-title" className="mk-light mk-section">
         <div className="mk-wrap">
           <IndexLabel index="01">Values</IndexLabel>
@@ -23,10 +32,10 @@ export default function AboutPage() {
             {VALUES.map((v, i) => (
               <li key={v.t} className="mk-grid gap-y-6 border-t border-[rgb(10_11_15/0.12)] py-14 lg:py-20">
                 <div className="col-span-12 flex items-start justify-between lg:col-span-2 lg:block">
-                  <RollNumber value={String(i + 1).padStart(2, "0")} className="mk-mono text-[clamp(32px,2.6vw,44px)] leading-none" />
+                  <RiseNumber value={String(i + 1).padStart(2, "0")} className="mk-mono text-[clamp(32px,2.6vw,44px)] leading-none" />
                 </div>
                 <div className="col-span-12 lg:col-span-9 lg:col-start-4">
-                  <ScrollLit as="h3" text={v.t} offset={["start 0.9", "end 0.6"]} className="text-[clamp(2.5rem,1rem+5.2vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.05em]" />
+                  <ScrollLit as="h3" text={v.t} offset={["start 0.9", "end 0.6"]} min={0.45} className="text-[clamp(2.5rem,1rem+5.2vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.05em]" />
                   <Rise delay={0.1}>
                     <p className="mk-body mk-muted mt-8">{v.d}</p>
                   </Rise>

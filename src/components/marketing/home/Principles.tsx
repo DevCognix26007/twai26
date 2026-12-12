@@ -1,5 +1,5 @@
 import { PRINCIPLES } from "@/components/home/content";
-import { IndexLabel, MaskLines, Rise, RollNumber, Rule } from "../motion";
+import { IndexLabel, MaskLines, Rise, RiseNumber, Rule } from "../motion";
 
 export function Principles({ index = "05" }: { index?: string }) {
   return (
@@ -12,7 +12,7 @@ export function Principles({ index = "05" }: { index?: string }) {
             <li key={p.title}>
               <Rule delay={i * 0.1} />
               <Rise delay={0.1 + i * 0.08} y={16}>
-                <RollNumber value={String(i + 1).padStart(2, "0")} delay={i * 0.08} className="mk-mono mt-6 text-[clamp(48px,4.4vw,72px)] leading-none tracking-[-0.04em]" />
+                <RiseNumber value={String(i + 1).padStart(2, "0")} delay={i * 0.08} className="mk-mono mt-6 text-[clamp(48px,4.4vw,72px)] leading-none tracking-[-0.04em]" />
                 <h3 className="mt-8 text-[24px] font-medium leading-[1.1] tracking-[-0.03em]">{p.title}</h3>
                 <p className="mk-small mk-muted mt-4 max-w-[36ch]">{p.body}</p>
               </Rise>

@@ -224,3 +224,26 @@ html.mk-intro .mk-intro-overlay {
   html.mk-intro .mk-intro-overlay { display: none; }
   .mk-cue, .mk-travel-x, .mk-travel-y { animation: none; }
 }
+
+/* Body copy that must read at full secondary strength (order flow steps): 80% of the foreground. */
+.mk-secondary { color: rgb(var(--mk-line) / 0.8); }
+
+/* Index numbers ("03"): the real value is always the text. After hydration it waits below a
+   mask and rises once when in view. Without JS or with reduced motion it simply shows. */
+.mk-rise-num { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.mk-rise-num > span { display: inline-block; transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform; }
+.mk-rise-num[data-state="armed"] > span { transform: translate3d(0, 105%, 0); }
+
+/* Rolled duplicate labels never get selected or copied. */
+.mk-roll-dup { user-select: none; -webkit-user-select: none; }
+
+/* Inner-page hero scrim: keeps copy AA over the wave field (left and bottom). */
+.mk-hero-scrim {
+  background:
+    linear-gradient(90deg, rgb(10 11 15 / 0.82) 0%, rgb(10 11 15 / 0.55) 42%, rgb(10 11 15 / 0) 75%),
+    linear-gradient(0deg, rgb(10 11 15 / 0.85) 0%, rgb(10 11 15 / 0.4) 30%, rgb(10 11 15 / 0) 55%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-rise-num > span { transition: none; transform: none !important; }
+}
