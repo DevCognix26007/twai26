@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TWAI design C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet"><link rel="stylesheet" href="shared.css"><style>:root{--bg:#ffffff;--ink:#0d0d0d;--muted:#555;--rule:#e6e6e6}
+body{background:var(--bg);color:var(--ink);font-family:"Space Grotesk",sans-serif}
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;color:var(--ink)}
+.hero .field{position:absolute;inset:0;overflow:hidden}
+.hero .field .swirl{inset:-40%}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;position:relative;z-index:3;font-size:14px;font-weight:500}
+header nav{display:flex;gap:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:0;background:var(--ink);color:#fff;font-weight:500;font-size:15px}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.price{position:absolute;right:4vw;top:90px;z-index:3;text-align:right;font-family:"Space Mono",monospace;font-size:12px}
+.price strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(28px,3vw,44px);font-weight:500;letter-spacing:-.03em}
+h1{position:absolute;left:4vw;right:4vw;bottom:15vh;z-index:3;font-weight:600;font-size:clamp(56px,11vw,200px);line-height:.86;letter-spacing:-.06em;text-transform:none}
+.bottom{position:absolute;left:4vw;right:4vw;bottom:4vh;z-index:3;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.bottom p{max-width:420px;font-size:17px;line-height:1.5}
+.ctas{display:flex;gap:10px}
+.wavebox{position:absolute;left:0;right:0;top:22vh;height:26vh;z-index:2}
+.wavebox svg{width:100%;height:100%}.wavebox .wave{stroke-width:2.5}
+@media(max-width:800px){header nav{display:none}h1{bottom:22vh}}</style></head><body>
+<section class="hero">
+<div class="field orb" style="border-radius:0;inset:0"><div class="swirl"></div><div class="grain"></div><svg class="flow" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path pathLength="1" d="M60 0 C 70 120, 120 260, 90 420 S 40 700, 70 800"/>
+<path pathLength="1" d="M190 0 C 230 120, 250 300, 300 460 S 330 700, 420 800"/>
+<path pathLength="1" d="M0 300 C 140 250, 260 220, 380 190 S 560 150, 640 120"/>
+<path pathLength="1" d="M0 520 C 160 470, 300 470, 400 420 S 520 300, 620 320"/>
+<path pathLength="1" d="M300 0 C 360 140, 420 200, 470 300 S 520 470, 600 500"/>
+<path pathLength="1" d="M120 800 C 150 650, 230 560, 360 500"/>
+<circle cx="90" cy="300" r="3.2"/><circle cx="270" cy="232" r="3.2"/><circle cx="430" cy="270" r="3.2"/><circle cx="380" cy="190" r="3.2"/><circle cx="102" cy="497" r="3.2"/><circle cx="356" cy="452" r="3.2"/>
+<circle class="runner" r="4"><animateMotion dur="9s" repeatCount="indefinite" path="M0 300 C 140 250, 260 220, 380 190 S 560 150, 640 120"/></circle>
+<circle class="runner" r="4"><animateMotion dur="12s" begin="2s" repeatCount="indefinite" path="M190 0 C 230 120, 250 300, 300 460 S 330 700, 420 800"/></circle>
+</svg></div>
+<header><span>TradingWave AI</span><nav><a>Platform</a><a>Engine</a><a>Markets</a><a>Security</a></nav><a class="btn" style="height:38px;font-size:14px">Open terminal</a></header>
+<div class="price fade">BTC / USDT · LIVE<strong data-price>…</strong><span data-chg></span></div>
+<div class="wavebox" data-wavebox><svg viewBox="0 0 1000 300" preserveAspectRatio="none"><path class="wave" pathLength="1" data-wave d=""/></svg></div>
+<h1><span class="rise"><span>Think first.</span></span><span class="rise"><span>Trade second.</span></span></h1>
+<div class="bottom fade"><p>An AI core and eight specialist agents for crypto, FX and Indian markets. Paper by default, live through your own broker.</p><div class="ctas"><a class="btn">Open the terminal ↗</a><a class="btn o">How it works</a></div></div>
+</section>
+<section class="specimen"><h2>Typography</h2><div class="spec-grid"><div><div class="big" style="font-family:"Space Grotesk",sans-serif;font-weight:600">Aa</div><div class="name" style="font-family:"Space Grotesk",sans-serif;font-weight:600">Space Grotesk</div><div class="meta">Display, headlines and body<br>Florian Karsten · geometric with quirks</div></div><div><div class="big" style="font-family:"Space Grotesk",sans-serif;font-weight:400">Aa</div><div class="name" style="font-family:"Space Grotesk",sans-serif;font-weight:400">Space Grotesk Regular</div><div class="meta">Body copy<br>One family keeps the poster look clean</div></div><div><div class="big" style="font-family:"Space Mono",monospace;font-weight:400">Aa</div><div class="name" style="font-family:"Space Mono",monospace;font-weight:400">Space Mono</div><div class="meta">Prices, tickers, labels<br>Colophon · retro monospace</div></div></div><div class="scale"><div><small>Display · clamp(48px,7vw,104px)</small><span style="font-family:"Space Grotesk",sans-serif;font-size:clamp(48px,7vw,104px);line-height:1.1">Thinks before it trades.</span></div><div><small>H2 · 48px</small><span style="font-family:"Space Grotesk",sans-serif;font-size:48px;line-height:1.1">One core, eight agents, one engine.</span></div><div><small>H3 · 28px</small><span style="font-family:"Space Grotesk",sans-serif;font-size:28px;line-height:1.1">Unified Trading Engine</span></div><div><small>Body · 18px</small><span style="font-family:"Space Grotesk",sans-serif;font-size:18px;line-height:1.1">One AI core and eight specialist agents research, rehearse and execute across crypto, FX and Indian markets.</span></div><div><small>Numbers · 22px</small><span style="font-family:"Space Mono",monospace;font-size:22px;line-height:1.1">BTC 0123456789.00  +2.41%</span></div></div></section><nav class="switch"><a href="a.html" class="">A · Sun on paper</a><a href="b.html" class="">B · Eclipse</a><a href="c.html" class="on">C · Poster</a></nav><script src="shared.js"></script></body></html>
