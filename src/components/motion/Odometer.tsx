@@ -20,7 +20,7 @@ export function Odometer({ value, className }: { value: string; className?: stri
             <span key={`${value.length - i}`} className="relative inline-block h-[1em] overflow-hidden">
               <span className="invisible">0</span>
               <span
-                className="absolute inset-x-0 top-0 flex flex-col transition-transform duration-[900ms] ease-out-expo motion-reduce:transition-none"
+                className="absolute inset-x-0 top-0 flex flex-col transition-transform duration-[600ms] ease-out-expo motion-reduce:transition-none"
                 style={{ transform: `translateY(-${d * 10}%)` }}
               >
                 {DIGITS.split("").map((x) => (

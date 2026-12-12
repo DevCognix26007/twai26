@@ -5,7 +5,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 
 const VARIANT = {
   ink: "bg-surface-inverse text-fg-inverse hover:bg-fg/85",
-  outline: "border border-line-strong text-fg hover:border-fg",
+  outline: "border border-line-strong bg-surface-1 text-fg hover:border-fg",
   ghost: "text-fg hover:bg-surface-2",
 } as const;
 

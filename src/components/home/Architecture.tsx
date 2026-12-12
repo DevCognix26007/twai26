@@ -61,7 +61,7 @@ export function Architecture({ index = "02" }: { index?: string }) {
               href={a.href}
               className={cn(
                 "group flex flex-col rounded-lg border px-4 py-4 transition-[opacity,border-color,background-color,transform] duration-700 ease-out-expo sm:px-5 sm:py-5",
-                on ? "border-line-strong bg-surface-1 opacity-100" : "border-line bg-surface-2/40 opacity-35",
+                on ? "border-line-strong bg-surface-1 opacity-100" : "border-line bg-surface-2/40 opacity-60",
                 isCur && "-translate-y-0.5 border-fg",
               )}
             >
@@ -78,7 +78,7 @@ export function Architecture({ index = "02" }: { index?: string }) {
         href="/engine"
         className={cn(
           "block rounded-lg bg-tier-engine px-6 py-7 text-center text-tier-on transition-opacity duration-700 ease-out-expo sm:py-9",
-          pinned && step < STEPS.length - 1 ? "opacity-35" : "opacity-100",
+          pinned && step < STEPS.length - 1 ? "opacity-60" : "opacity-100",
         )}
       >
         <p className="text-[clamp(1.1rem,0.9rem+0.9vw,1.6rem)] font-semibold uppercase tracking-[0.02em]">Unified Trading Engine</p>

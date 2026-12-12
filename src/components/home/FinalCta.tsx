@@ -7,7 +7,7 @@ import { SiteButton } from "./SiteButton";
 export function FinalCta() {
   return (
     <section aria-labelledby="cta-title" className="relative overflow-hidden border-t border-line py-28 sm:py-40">
-      <GradientOrb flow={false} className="bottom-[-30vw] right-[-20vw] aspect-square w-[60vw] opacity-90 lg:bottom-[-22vw] lg:right-[-10vw] lg:w-[38vw]" />
+      <GradientOrb flow={false} className="bottom-[-38vw] right-[-30vw] aspect-square w-[60vw] opacity-80 lg:bottom-[-24vw] lg:right-[-20vw] lg:w-[34vw]" />
       <div className="container-site relative z-10 grid gap-10 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
           <Reveal y={8}>

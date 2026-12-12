@@ -10,7 +10,7 @@ import { SiteButton } from "./SiteButton";
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden pt-24 sm:pt-28">
-      <OrbParallax className="pointer-events-none absolute right-[-45vw] top-[64vh] aspect-square w-[115vw] sm:right-[-30vw] sm:top-[42vh] sm:w-[80vw] lg:right-[-14vw] lg:top-[-4vh] lg:w-[min(64vw,960px)]">
+      <OrbParallax className="pointer-events-none absolute right-[-45vw] top-[64vh] aspect-square w-[115vw] sm:right-[-30vw] sm:top-[42vh] sm:w-[80vw] lg:right-[-14vw] lg:top-[9vh] lg:w-[min(58vw,880px)]">
         <GradientOrb className="orb-sunrise inset-0" />
       </OrbParallax>
       <div className="container-site relative z-10">
