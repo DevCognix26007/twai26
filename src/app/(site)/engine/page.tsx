@@ -1,40 +1,66 @@
 import type { Metadata } from "next";
-import { EngineStory } from "@/components/home/EngineStory";
-import { FinalCta } from "@/components/home/FinalCta";
-import { ORDER_FLOW } from "@/components/home/content";
-import { SectionHeading } from "@/components/home/SectionHeading";
-import { SiteButton } from "@/components/home/SiteButton";
-import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
-import { PageHero } from "@/components/site/PageHero";
+import { ENGINE_STEPS } from "@/components/home/content";
+import { PrimaryCta, TextLink } from "@/components/marketing/Buttons";
+import { FinalCta } from "@/components/marketing/FinalCta";
+import { IndexLabel, MaskLines, Rise, Rule } from "@/components/marketing/motion";
+import { OrderFlow } from "@/components/marketing/OrderFlow";
+import { PageHero } from "@/components/marketing/PageHero";
 
-export const metadata: Metadata = { title: "Engine", description: "The Unified Trading Engine: research, paper trading and live execution on the same rules and real prices." };
+export const metadata: Metadata = {
+  title: "Engine",
+  description: "Research on real history, rehearse against the live tape in paper, then graduate to live orders through your own broker. One engine, one risk gate.",
+};
+
+const LINK = { research: "Open Research", paper: "Paper trade", live: "Broker settings" } as const;
 
 export default function EnginePage() {
   return (
     <>
-      <PageHero
-        eyebrow="Unified trading engine"
-        title="The same rules from backtest to broker."
-        lead="One engine runs your strategy in research, on the paper book and live through your broker. The rules, the limits and the prices are identical at every step."
-      >
-        <SiteButton href="/backtest" size="lg">Run a backtest</SiteButton>
+      <PageHero label="Engine" lines={["Research,", "paper, live."]} lead="From idea to order on one engine. Every step runs on real market data and passes the same risk gate.">
+        <PrimaryCta href="/terminal">Open the terminal</PrimaryCta>
       </PageHero>
-      <EngineStory index="01" />
-      <section aria-labelledby="flow-title" className="border-t border-line py-24 sm:py-32">
-        <div className="container-site">
-          <SectionHeading id="flow-title" index="02" eyebrow="Order lifecycle" title="Every order takes the same five steps." lead="Paper or live, an order passes the risk gate before it goes anywhere." />
-          <RevealGroup className="relative mt-16 grid border-t border-line sm:grid-cols-2 lg:grid-cols-5" stagger={0.09}>
-            {ORDER_FLOW.map((s, i) => (
-              <RevealItem key={s.k} className="group relative flex min-h-[220px] flex-col border-b border-line py-6 pr-6 lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0">
-                <span className="label">{s.k}</span>
-                <h3 className={i === 1 ? "display mt-auto text-display-sm text-tier-engine dark:text-brand-aqua-text" : "display mt-auto text-display-sm"}>{s.t}</h3>
-                <p className="mt-3 text-[14px] leading-relaxed text-fg-secondary">{s.d}</p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
+      {ENGINE_STEPS.map((s, i) => {
+        const dark = i % 2 === 1;
+        return (
+          <section key={s.id} aria-labelledby={`step-${s.id}`} className={`${dark ? "mk-dark" : "mk-light"} mk-section`}>
+            <div className="mk-wrap">
+              <IndexLabel index={s.index}>{s.title}</IndexLabel>
+              <div className="mk-grid mt-10 gap-y-12">
+                <div className="col-span-12 lg:col-span-7">
+                  <MaskLines id={`step-${s.id}`} as="h2" lines={[s.title]} className="text-[clamp(3.5rem,1rem+9vw,11rem)] font-medium leading-[0.9] tracking-[-0.055em]" />
+                  <Rise delay={0.1}>
+                    <p className="mt-10 max-w-[22ch] text-[clamp(26px,2.2vw,34px)] font-medium leading-[1.1] tracking-[-0.03em]">{s.kicker}</p>
+                  </Rise>
+                </div>
+                <Rise delay={0.15} className="col-span-12 lg:col-span-4 lg:col-start-9 lg:self-end">
+                  <p className="mk-body mk-muted">{s.body}</p>
+                  <ul className="mt-8">
+                    {s.points.map((p) => (
+                      <li key={p} className="border-b border-[rgb(var(--mk-line)/0.12)] py-3.5 text-[15px]">
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                  <TextLink href={s.href} className="mt-8">
+                    {LINK[s.id]}
+                  </TextLink>
+                </Rise>
+              </div>
+            </div>
+          </section>
+        );
+      })}
+      <section aria-labelledby="flow-title" className="mk-dark mk-section">
+        <div className="mk-wrap">
+          <IndexLabel index="04">Order flow</IndexLabel>
+          <MaskLines id="flow-title" lines={["Five stations.", "One risk gate."]} className="mk-display mk-h2 mt-8" />
+          <Rule className="mt-16" />
+          <div className="mt-12">
+            <OrderFlow tone="dark" title="Signal to mark" />
+          </div>
         </div>
       </section>
-      <FinalCta />
+      <FinalCta wordmark={false} tone="light" />
     </>
   );
 }

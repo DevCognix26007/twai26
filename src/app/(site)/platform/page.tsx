@@ -1,29 +1,26 @@
 import type { Metadata } from "next";
-import { Architecture } from "@/components/home/Architecture";
-import { FinalCta } from "@/components/home/FinalCta";
-import { SiteButton } from "@/components/home/SiteButton";
-import { AgentDeepDive } from "@/components/site/AgentDeepDive";
-import { BigStatement } from "@/components/site/BigStatement";
-import { PageHero } from "@/components/site/PageHero";
+import { AgentIndex } from "@/components/marketing/AgentIndex";
+import { PrimaryCta } from "@/components/marketing/Buttons";
+import { FinalCta } from "@/components/marketing/FinalCta";
+import { PageHero } from "@/components/marketing/PageHero";
 
-export const metadata: Metadata = { title: "Platform", description: "One AI core orchestrating eight specialist agents on a unified trading engine." };
+export const metadata: Metadata = {
+  title: "Platform",
+  description: "One AI core directs eight specialist agents on a single engine: market data, strategy, backtesting, execution, risk, research, portfolio and system health.",
+};
 
 export default function PlatformPage() {
   return (
     <>
       <PageHero
-        eyebrow="Platform"
-        title="Eight specialists, coordinated by one core."
-        lead="Each agent owns one job from start to finish: market data, strategy, simulation, execution, risk, research, portfolio and uptime. The core decides who works on what."
+        label="Platform"
+        lines={["Eight agents.", "One core.", "One engine."]}
+        lead="The AI Core assigns work, weighs each agent's view and keeps every decision inside your limits. Each agent does one job and does it well."
       >
-        <SiteButton href="/terminal" size="lg">
-          Open the Command Centre
-        </SiteButton>
+        <PrimaryCta href="/terminal">Open the terminal</PrimaryCta>
       </PageHero>
-      <Architecture index="01" />
-      <BigStatement text="Every agent reports a status taken from the subsystem it runs. Idle means idle, and not configured means not configured. Nothing on the screen is simulated." />
-      <AgentDeepDive />
-      <FinalCta />
+      <AgentIndex />
+      <FinalCta wordmark={false} />
     </>
   );
 }

@@ -36,7 +36,7 @@ for (const theme of THEMES) {
 }
 
 test("light is the default theme; the toggle switches and persists", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/terminal");
   const html = page.locator("html");
   await expect(html).toHaveAttribute("data-theme", "light");
   await page.getByRole("button", { name: /switch to dark theme/i }).first().click();
@@ -45,14 +45,14 @@ test("light is the default theme; the toggle switches and persists", async ({ pa
   await expect(html).toHaveAttribute("data-theme", "dark");
 });
 
-test("home page: headline, live chart card and Launch Terminal CTA", async ({ page }) => {
+test("home page: headline, terminal CTA and no market data on the marketing site", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("The AI that trades with discipline.");
-  await expect(page.locator("#live-chart-title")).toBeVisible();
-  const cta = page.getByRole("link", { name: /launch terminal/i }).first();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Markets are noise.");
+  const cta = page.getByRole("link", { name: /open the terminal/i }).first();
   await expect(cta).toHaveAttribute("href", "/terminal");
-  // Never shows fabricated data: the status is one of the honest states.
-  await expect(page.getByText(/^(live|connecting|stale|feed unreachable)$/i).first()).toBeVisible({ timeout: 15_000 });
+  // The marketing site sells the vision: no charts or price canvases besides the decorative wave field.
+  await expect(page.locator("main canvas:not([aria-hidden])")).toHaveCount(0);
+  await expect(page.locator("main [data-testid*=chart]")).toHaveCount(0);
 });
 
 test("/terminal is the Command Centre inside the app shell", async ({ page }) => {

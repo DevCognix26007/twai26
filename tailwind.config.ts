@@ -46,6 +46,10 @@ const config: Config = {
           system: v("agent-system"),
         },
         focus: v("focus-ring"),
+        /* Marketing site: fixed two-colour palette, independent of the product theme. */
+        ink: "rgb(10 11 15 / <alpha-value>)",
+        bone: "rgb(238 236 230 / <alpha-value>)",
+        signal: { DEFAULT: "rgb(46 55 255 / <alpha-value>)", soft: "rgb(122 128 255 / <alpha-value>)" },
         tier: { core: v("tier-core"), "core-2": v("tier-core-2"), engine: v("tier-engine"), "engine-2": v("tier-engine-2"), on: v("tier-on"), "on-muted": v("tier-on-muted") },
       },
       fontFamily: {
@@ -53,6 +57,8 @@ const config: Config = {
         sans: ["var(--font-ui)", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
         serif: ["var(--font-serif)", "ui-serif", "Georgia", "serif"],
+        geist: ["var(--font-geist)", "ui-sans-serif", "system-ui", "sans-serif"],
+        gmono: ["var(--font-geist-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       /* Fluid display scale: clamp(min, preferred, max). Tight tracking for display sizes. */
       fontSize: {
