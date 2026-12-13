@@ -23,7 +23,7 @@ const COLS = [
       { href: "/backtest", label: "Backtest" },
     ],
   },
-  as const;
+  ] as const;
 
 export function Footer() {
   return (
