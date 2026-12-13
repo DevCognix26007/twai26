@@ -32,7 +32,7 @@ Every agent's status is **derived from real subsystem health** (feed messages, c
 | `/markets`, `/markets/[symbol]` | Crypto, FX, India (NSE/BSE/MCX) boards and symbol charts | Market Data AI | Binance WebSocket + REST, ECB via Frankfurter, Angel One SmartAPI or Zerodha Kite Connect |
 | `/strategies` | Rule-based strategy builder with templates | Strategy AI | Local store |
 | `/backtest` | Historical simulation engine with metrics | Backtesting AI | Binance klines / Kite historical |
-| `/paper` | Paper trading: order ticket, blotter, account | Execution AI | Local paper engine on live prices |
+| `/paper` | Paper trading: crypto (USDT) and India (₹: NSE/BSE stocks, NIFTY/BANKNIFTY/SENSEX and MCX futures, strategy runner) | Execution AI | Local paper engine on live prices; India on your broker's quotes and margin, server book when Redis/KV is set |
 | `/portfolio` | Paper book + broker holdings | Portfolio AI | Paper store, Angel One / Kite holdings |
 | `/risk` | Exposure, concentration, drawdown surveillance | Risk AI | Paper book + live prices |
 | `/research` | Indicator studies and quantitative research | Research AI | Binance klines |
@@ -78,6 +78,15 @@ A connected broker takes priority; with both connected, Angel One feeds the Indi
 | `pnpm check:feeds` | Pings the real public feeds and reports HTTP status and latency |
 
 CI (`.github/workflows/ci.yml`) runs typecheck, lint, unit tests, build and the e2e suite on every push and PR, and uploads the Playwright report with screenshots of both themes. `deploy.yml` deploys `main` to Vercel (region `bom1`, Mumbai) once the repo has `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` secrets.
+
+## Server features (India paper, owner lock)
+
+These need the full server build (Vercel/Node), not the static GitHub Pages export:
+
+- **India paper trading** fills on Angel One / Kite quotes through `/api/broker/*` (`ANGEL_API_KEY` + `SESSION_SECRET`, or Kite keys). Futures margin comes from Angel One's margin calculator (`/api/broker/angel/margin`).
+- **Server paper book**: set `KV_REST_API_URL` + `KV_REST_API_TOKEN` (Vercel KV / Upstash; `UPSTASH_REDIS_REST_*` also work). Without them the India book lives in browser storage and runs only while a tab is open ("Server storage not configured").
+- **Cron**: call `GET /api/cron/paper-india` every minute with `Authorization: Bearer $CRON_SECRET` (e.g. cron-job.org) so the book runs with no tab open.
+- **Owner lock**: on whenever `SESSION_SECRET` plus Redis/KV (or `TWAI_OWNER_PASSWORD`) are set. Product pages and APIs then need the owner's sign-in at `/login` (first sign-in uses `CRON_SECRET` as the setup key). The marketing pages are never locked. The static export has no middleware and no lock.
 
 ## Paper & Ink design system
 

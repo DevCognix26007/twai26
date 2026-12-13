@@ -15,6 +15,8 @@ export interface ServerStatus {
   angel: BrokerLinkStatus;
   /** The broker currently feeding NSE / BSE / MCX (null when none is configured). */
   india: BrokerLinkStatus & { provider: IndiaProvider | null };
+  /** Server-side India paper book (Redis + cron) is configured. */
+  paperServer?: boolean;
   gemini: { configured: boolean; model: string | null };
   checkedAt: number;
 }
@@ -31,6 +33,11 @@ export const useBroker = create<BrokerState>((set) => ({
   error: null,
   loading: false,
   refresh: async () => {
+    // The static GitHub Pages showcase has no server routes: report that instead of probing a 404.
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "1") {
+      set({ status: null, error: "No TWAI server in this static showcase (broker APIs and server storage not configured).", loading: false });
+      return;
+    }
     set({ loading: true });
     try {
       const res = await fetch("/api/status", { cache: "no-store" });
