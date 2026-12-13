@@ -23,8 +23,7 @@ const COLS = [
       { href: "/backtest", label: "Backtest" },
     ],
   },
-  { title: "Open source", links: [{ href: GITHUB_URL, label: "GitHub", external: true }] },
-] as const;
+  as const;
 
 export function Footer() {
   return (
