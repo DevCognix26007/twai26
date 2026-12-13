@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TWAI design A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="shared.css"><style>:root{--bg:#f7f5ef;--ink:#141413;--muted:#5e5c57;--rule:#e2ded3}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 6vw;position:relative;z-index:3;font-size:14px}
+header b{font-family:"Newsreader",serif;font-weight:500;font-size:22px;letter-spacing:-.01em}
+header nav{display:flex;gap:28px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px}
+.btn.o{background:transparent;color:var(--ink);border:1px solid #cfcabd}
+.hero{position:relative;min-height:calc(100vh - 80px);overflow:hidden;padding:6vh 6vw 0}
+.hero .orb{width:min(70vw,980px);aspect-ratio:1;right:-14vw;top:-6vh}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:14px;max-width:46vw;position:relative;z-index:2}
+h1{font-family:"Newsreader",serif;font-weight:400;font-size:clamp(52px,8.2vw,132px);line-height:.95;letter-spacing:-.035em;margin-top:9vh;max-width:9.5ch;position:relative;z-index:2}
+h1 em{font-style:normal;}
+.lead{max-width:440px;font-size:18px;line-height:1.55;color:var(--muted);margin-top:36px;position:relative;z-index:2}
+.ctas{display:flex;gap:12px;margin-top:32px;position:relative;z-index:2}
+.wavebox{position:absolute;left:0;right:0;bottom:70px;height:22vh;z-index:2}
+.wavebox svg{width:100%;height:100%}
+.tape{position:absolute;left:6vw;right:6vw;bottom:22px;display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:13px;border-top:1px solid var(--rule);padding-top:12px;z-index:2}
+.tape strong{font-size:22px;font-weight:500;color:var(--ink)}
+@media(max-width:800px){.hero .orb{width:120vw;right:-50vw;top:30vh}.kicker{max-width:none}header nav{display:none}}</style></head><body>
+<header><b>TradingWave AI</b><nav><a>Platform</a><a>Engine</a><a>Markets</a><a>Security</a></nav><a class="btn" style="height:38px;font-size:14px">Open terminal</a></header>
+<section class="hero">
+<div class="orb"><div class="swirl"></div><div class="grain"></div><div class="shade"></div><svg class="flow" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path pathLength="1" d="M60 0 C 70 120, 120 260, 90 420 S 40 700, 70 800"/>
+<path pathLength="1" d="M190 0 C 230 120, 250 300, 300 460 S 330 700, 420 800"/>
+<path pathLength="1" d="M0 300 C 140 250, 260 220, 380 190 S 560 150, 640 120"/>
+<path pathLength="1" d="M0 520 C 160 470, 300 470, 400 420 S 520 300, 620 320"/>
+<path pathLength="1" d="M300 0 C 360 140, 420 200, 470 300 S 520 470, 600 500"/>
+<path pathLength="1" d="M120 800 C 150 650, 230 560, 360 500"/>
+<circle cx="90" cy="300" r="3.2"/><circle cx="270" cy="232" r="3.2"/><circle cx="430" cy="270" r="3.2"/><circle cx="380" cy="190" r="3.2"/><circle cx="102" cy="497" r="3.2"/><circle cx="356" cy="452" r="3.2"/>
+<circle class="runner" r="4"><animateMotion dur="9s" repeatCount="indefinite" path="M0 300 C 140 250, 260 220, 380 190 S 560 150, 640 120"/></circle>
+<circle class="runner" r="4"><animateMotion dur="12s" begin="2s" repeatCount="indefinite" path="M190 0 C 230 120, 250 300, 300 460 S 330 700, 420 800"/></circle>
+</svg></div>
+<p class="kicker fade">MULTI-ASSET TRADING INTELLIGENCE · CRYPTO · FX · NSE · BSE · MCX</p>
+<h1><span class="rise"><span>An AI desk</span></span><span class="rise"><span>that thinks</span></span><span class="rise"><span>before it</span></span><span class="rise"><span>trades.</span></span></h1>
+<p class="lead fade">One AI core and eight specialist agents research, rehearse and execute. Live prices from Binance, the ECB and your broker. Paper trading until you say otherwise.</p>
+<div class="ctas fade"><a class="btn">Open the terminal ↗</a><a class="btn o">How it works</a></div>
+<div class="wavebox" data-wavebox><svg viewBox="0 0 1000 300" preserveAspectRatio="none"><path class="wave" pathLength="1" data-wave d=""/></svg></div>
+<div class="tape"><span>BTC / USDT · 7 days · Binance</span><span><strong data-price>…</strong> &nbsp;<span data-week></span></span></div>
+</section>
+<section class="specimen"><h2>Typography</h2><div class="spec-grid"><div><div class="big" style="font-family:"Newsreader",serif;font-weight:400">Aa</div><div class="name" style="font-family:"Newsreader",serif;font-weight:400">Newsreader</div><div class="meta">Display and headlines<br>Production Type · editorial serif with optical sizes</div></div><div><div class="big" style="font-family:"IBM Plex Sans",sans-serif;font-weight:400">Aa</div><div class="name" style="font-family:"IBM Plex Sans",sans-serif;font-weight:400">IBM Plex Sans</div><div class="meta">Interface and body<br>IBM · engineered, calm, very legible</div></div><div><div class="big" style="font-family:"IBM Plex Mono",monospace;font-weight:400">Aa</div><div class="name" style="font-family:"IBM Plex Mono",monospace;font-weight:400">IBM Plex Mono</div><div class="meta">Prices, tickers, labels<br>Tabular figures, matches Plex Sans</div></div></div><div class="scale"><div><small>Display · clamp(48px,7vw,104px)</small><span style="font-family:"Newsreader",serif;font-size:clamp(48px,7vw,104px);line-height:1.1">Thinks before it trades.</span></div><div><small>H2 · 48px</small><span style="font-family:"Newsreader",serif;font-size:48px;line-height:1.1">One core, eight agents, one engine.</span></div><div><small>H3 · 28px</small><span style="font-family:"Newsreader",serif;font-size:28px;line-height:1.1">Unified Trading Engine</span></div><div><small>Body · 18px</small><span style="font-family:"IBM Plex Sans",sans-serif;font-size:18px;line-height:1.1">One AI core and eight specialist agents research, rehearse and execute across crypto, FX and Indian markets.</span></div><div><small>Numbers · 22px</small><span style="font-family:"IBM Plex Mono",monospace;font-size:22px;line-height:1.1">BTC 0123456789.00  +2.41%</span></div></div></section><nav class="switch"><a href="a.html" class="on">A · Sun on paper</a><a href="b.html" class="">B · Eclipse</a><a href="c.html" class="">C · Poster</a></nav><script src="shared.js"></script></body></html>

@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TWAI design B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="shared.css"><style>:root{--bg:#0a0a0b;--ink:#f4f2ec;--muted:#9c9a93;--rule:#232326}
+body{background:var(--bg);color:var(--ink);font-family:"Inter",sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 6vw;position:relative;z-index:3;font-size:14px}
+header b{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:18px;letter-spacing:-.02em}
+header nav{display:flex;gap:28px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:8px;background:var(--ink);color:#0a0a0b;font-weight:500;font-size:15px}
+.btn.o{background:transparent;color:var(--ink);border:1px solid #3a3a3e}
+.hero{position:relative;min-height:calc(100vh - 80px);overflow:hidden;padding:12vh 6vw 0}
+.hero .orb{width:min(78vw,1100px);aspect-ratio:1;right:-22vw;top:-10vh}
+.hero .moon{position:absolute;width:30vw;aspect-ratio:1;border-radius:50%;right:42vw;top:44vh;background:radial-gradient(circle at 70% 40%,#d7ff4a,#7ed321 45%,#2b5d10 80%);filter:saturate(1.1);opacity:.95}
+.hero .moon:after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--bg);transform:translateX(-62%)}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);position:relative;z-index:2;letter-spacing:.02em}
+h1{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(52px,8vw,128px);line-height:.92;letter-spacing:-.05em;margin-top:5vh;max-width:9ch;position:relative;z-index:2}
+.lead{max-width:420px;font-size:17px;line-height:1.6;color:var(--muted);margin-top:36px;position:relative;z-index:2}
+.ctas{display:flex;gap:12px;margin-top:32px;position:relative;z-index:2}
+.stats{position:absolute;left:6vw;right:6vw;bottom:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--rule);padding-top:16px;z-index:2;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
+.stats strong{display:block;color:var(--ink);font-size:24px;font-weight:500;margin-top:6px;font-family:"Inter Tight",sans-serif;letter-spacing:-.02em}
+.wavebox{position:absolute;left:0;right:0;bottom:120px;height:18vh;z-index:1;opacity:.9}
+.wavebox svg{width:100%;height:100%}.wavebox .wave{stroke:#f4f2ec;stroke-width:1.5}
+@media(max-width:800px){.hero .orb{width:140vw;right:-60vw;top:34vh}.hero .moon{display:none}header nav{display:none}.stats{grid-template-columns:1fr 1fr}}</style></head><body>
+<header><b>TWAI</b><nav><a>Platform</a><a>Engine</a><a>Markets</a><a>Security</a></nav><a class="btn" style="height:38px;font-size:14px">Open terminal</a></header>
+<section class="hero">
+<div class="orb"><div class="swirl"></div><div class="grain"></div><div class="shade"></div><svg class="flow" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path pathLength="1" d="M60 0 C 70 120, 120 260, 90 420 S 40 700, 70 800"/>
+<path pathLength="1" d="M190 0 C 230 120, 250 300, 300 460 S 330 700, 420 800"/>
+<path pathLength="1" d="M0 300 C 140 250, 260 220, 380 190 S 560 150, 640 120"/>
+<path pathLength="1" d="M0 520 C 160 470, 300 470, 400 420 S 520 300, 620 320"/>
+<path pathLength="1" d="M300 0 C 360 140, 420 200, 470 300 S 520 470, 600 500"/>
+<path pathLength="1" d="M120 800 C 150 650, 230 560, 360 500"/>
+<circle cx="90" cy="300" r="3.2"/><circle cx="270" cy="232" r="3.2"/><circle cx="430" cy="270" r="3.2"/><circle cx="380" cy="190" r="3.2"/><circle cx="102" cy="497" r="3.2"/><circle cx="356" cy="452" r="3.2"/>
+<circle class="runner" r="4"><animateMotion dur="9s" repeatCount="indefinite" path="M0 300 C 140 250, 260 220, 380 190 S 560 150, 640 120"/></circle>
+<circle class="runner" r="4"><animateMotion dur="12s" begin="2s" repeatCount="indefinite" path="M190 0 C 230 120, 250 300, 300 460 S 330 700, 420 800"/></circle>
+</svg></div><div class="moon"></div>
+<p class="kicker fade">TRADINGWAVE AI / MULTI-ASSET INTELLIGENCE</p>
+<h1><span class="rise"><span>Read the</span></span><span class="rise"><span>market.</span></span><span class="rise"><span>Then trade.</span></span></h1>
+<p class="lead fade">An AI core and eight specialist agents research, rehearse on paper and execute through your own broker, with a risk check on every order.</p>
+<div class="ctas fade"><a class="btn">Open the terminal ↗</a><a class="btn o">See the platform</a></div>
+<div class="wavebox" data-wavebox><svg viewBox="0 0 1000 300" preserveAspectRatio="none"><path class="wave" pathLength="1" data-wave d=""/></svg></div>
+<div class="stats"><div>BTC / USDT<strong data-price>…</strong></div><div>24 HOURS<strong data-chg>…</strong></div><div>7 DAYS<strong data-week>…</strong></div></div>
+</section>
+<section class="specimen"><h2>Typography</h2><div class="spec-grid"><div><div class="big" style="font-family:"Inter Tight",sans-serif;font-weight:600">Aa</div><div class="name" style="font-family:"Inter Tight",sans-serif;font-weight:600">Inter Tight</div><div class="meta">Display and headlines<br>Rasmus Andersson · tight, modern grotesk</div></div><div><div class="big" style="font-family:"Inter",sans-serif;font-weight:400">Aa</div><div class="name" style="font-family:"Inter",sans-serif;font-weight:400">Inter</div><div class="meta">Interface and body<br>Same family, built for screens</div></div><div><div class="big" style="font-family:"JetBrains Mono",monospace;font-weight:400">Aa</div><div class="name" style="font-family:"JetBrains Mono",monospace;font-weight:400">JetBrains Mono</div><div class="meta">Prices, tickers, labels<br>Crisp code-style figures</div></div></div><div class="scale"><div><small>Display · clamp(48px,7vw,104px)</small><span style="font-family:"Inter Tight",sans-serif;font-size:clamp(48px,7vw,104px);line-height:1.1">Thinks before it trades.</span></div><div><small>H2 · 48px</small><span style="font-family:"Inter Tight",sans-serif;font-size:48px;line-height:1.1">One core, eight agents, one engine.</span></div><div><small>H3 · 28px</small><span style="font-family:"Inter Tight",sans-serif;font-size:28px;line-height:1.1">Unified Trading Engine</span></div><div><small>Body · 18px</small><span style="font-family:"Inter",sans-serif;font-size:18px;line-height:1.1">One AI core and eight specialist agents research, rehearse and execute across crypto, FX and Indian markets.</span></div><div><small>Numbers · 22px</small><span style="font-family:"JetBrains Mono",monospace;font-size:22px;line-height:1.1">BTC 0123456789.00  +2.41%</span></div></div></section><nav class="switch"><a href="a.html" class="">A · Sun on paper</a><a href="b.html" class="on">B · Eclipse</a><a href="c.html" class="">C · Poster</a></nav><script src="shared.js"></script></body></html>
