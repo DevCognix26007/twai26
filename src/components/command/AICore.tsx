@@ -45,10 +45,11 @@ function CoreEmblem({ state }: { state: AgentState }) {
 export function AICore() {
   const data = useAgents();
   const status = useBroker((s) => s.status);
+  const noServer = useBroker((s) => s.noServer);
   const kite = status?.india;
   const live =
     !status
-      ? { label: "Checking", tone: "neutral" as const }
+      ? { label: noServer ? "Needs server" : "Checking", tone: "neutral" as const }
       : !kite?.configured
         ? { label: "Not configured", tone: "neutral" as const }
         : !kite.connected

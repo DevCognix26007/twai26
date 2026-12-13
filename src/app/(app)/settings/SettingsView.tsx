@@ -7,7 +7,7 @@ import { AngelLogin } from "@/components/common/AngelLogin";
 import { cn } from "@/components/ui/cn";
 import { DEFAULT_TZ, TIMEZONES, type TimezoneId } from "@/lib/format";
 import { useMounted } from "@/lib/hooks/useNow";
-import { useBroker } from "@/lib/store/broker";
+import { NO_SERVER_INDIA, NO_SERVER_NOTE, STATIC_EXPORT, useBroker } from "@/lib/store/broker";
 import { useSettings } from "@/lib/store/settings";
 
 const ENV = [
@@ -25,7 +25,8 @@ export function SettingsView() {
   const { resolvedTheme, setTheme } = useTheme();
   const tz = useSettings((s) => s.tz);
   const setTz = useSettings((s) => s.setTz);
-  const { status, refresh } = useBroker();
+  const { status, refresh, noServer } = useBroker();
+  const needsServer = !status && noServer;
   const params = useSearchParams();
   const { push } = useToast();
   const [origin, setOrigin] = useState("");
@@ -90,21 +91,33 @@ export function SettingsView() {
 
       <Panel title="Broker connections" eyebrow="Live execution" id="broker">
         <div className="flex flex-col gap-4">
+          {needsServer ? (
+            <div role="status" className="rounded-md border border-line bg-surface-2 p-3 text-[13px] text-fg-secondary">
+              <p className="font-medium text-fg">Needs the TWAI server</p>
+              <p className="mt-0.5">
+                {NO_SERVER_INDIA} Angel One and Zerodha Kite sign in through the server deploy
+                {STATIC_EXPORT ? "; this static showcase has no server" : " (it did not answer)"}. Set it up with the steps below.
+              </p>
+            </div>
+          ) : null}
           <div className="flex flex-col gap-3 rounded-md border border-line bg-surface-2 p-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="flex items-center gap-2 text-[15px] font-semibold">Angel One SmartAPI <Badge tone="neutral">NSE · BSE · MCX</Badge></p>
                 <div className="mt-1">
-                  {!status ? (
+                  {needsServer ? (
+                    <StatusDot state="idle" label="Needs server" />
+                  ) : !status ? (
                     <StatusDot state="processing" label="Checking" />
                   ) : !ang?.configured ? (
                     <StatusDot state="not_configured" />
                   ) : ang.connected ? (
                     <StatusDot state="connected" label={`Connected as ${ang.userName ?? "user"}`} />
                   ) : (
-                    <StatusDot state="degraded" label="Sign-in required" />
+                    <StatusDot state="degraded" label="Not connected · sign in below" />
                   )}
                 </div>
+                {needsServer ? <p className="mt-1 text-[12px] text-fg-muted">{NO_SERVER_NOTE}.</p> : null}
                 {ang?.configured ? <p className="mt-1 text-[12px] text-fg-muted">Market data, candles and holdings. Live orders: not enabled for Angel One in this build.</p> : null}
               </div>
               <div className="flex flex-wrap gap-2">
@@ -124,16 +137,19 @@ export function SettingsView() {
             <div>
               <p className="flex items-center gap-2 text-[15px] font-semibold">Zerodha Kite Connect <Badge tone="neutral">NSE · BSE · MCX</Badge></p>
               <div className="mt-1">
-                {!status ? (
+                {needsServer ? (
+                  <StatusDot state="idle" label="Needs server" />
+                ) : !status ? (
                   <StatusDot state="processing" label="Checking" />
                 ) : !kite?.configured ? (
                   <StatusDot state="not_configured" />
                 ) : kite.connected ? (
                   <StatusDot state="connected" label={`Connected as ${kite.userName ?? "user"}`} />
                 ) : (
-                  <StatusDot state="degraded" label="Login required" />
+                  <StatusDot state="degraded" label="Not connected · log in" />
                 )}
               </div>
+              {needsServer ? <p className="mt-1 text-[12px] text-fg-muted">{NO_SERVER_NOTE}.</p> : null}
               {kite?.configured ? (
                 <p className="mt-1 text-[12px] text-fg-muted">Live orders: {kite.liveOrdersEnabled ? <strong className="text-warn">enabled on server</strong> : "disabled (KITE_ENABLE_LIVE_ORDERS ≠ true)"}</p>
               ) : null}
@@ -143,7 +159,7 @@ export function SettingsView() {
               {kite?.connected ? (
                 <Button variant="outline" onClick={async () => { await fetch("/api/broker/kite/logout", { method: "POST" }); await refresh(); push({ tone: "info", title: "Kite session ended" }); }}>Log out</Button>
               ) : null}
-              <Button variant="ghost" icon="refresh" onClick={() => refresh()}>Re-check</Button>
+              <Button variant="ghost" icon="refresh" disabled={STATIC_EXPORT} onClick={() => refresh()}>Re-check</Button>
             </div>
           </div>
           <ol className="list-decimal space-y-1.5 pl-5 text-[13px] text-fg-secondary">

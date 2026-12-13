@@ -1,14 +1,15 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Badge, Button, Panel, StatusDot, useToast } from "@/components/ui";
 import { AgentGlyph } from "@/components/common/AgentGlyph";
-import { connDot } from "@/components/common/states";
+import { CONN_SIGNIN_HREF, connDot, connLabel } from "@/components/common/states";
 import { pingBinance } from "@/lib/data/binance";
 import { getBinanceFeed } from "@/lib/data/binance-feed";
 import { formatAge, formatDateTime, formatDuration } from "@/lib/format";
 import { useAgents } from "@/lib/hooks/useAgents";
 import { useMounted, useNow } from "@/lib/hooks/useNow";
-import { useBroker } from "@/lib/store/broker";
+import { NO_SERVER_NOTE, STATIC_EXPORT, useBroker } from "@/lib/store/broker";
 import { useHealth, type ConnectionHealth } from "@/lib/store/health";
 import { useSettings } from "@/lib/store/settings";
 
@@ -70,7 +71,7 @@ export function SystemView() {
       <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2 3xl:grid-cols-3">
         {Object.values(conns).map((c) => {
           const age = now && c.lastMessageAt ? now - c.lastMessageAt : null;
-          const canReconnect = c.status !== "not_configured";
+          const canReconnect = c.status !== "not_configured" && !(c.status === "needs_server" && STATIC_EXPORT);
           return (
             <li key={c.id} className="panel flex flex-col gap-3 p-4" data-connection={c.id}>
               <div className="flex flex-wrap items-start justify-between gap-2">
@@ -78,7 +79,7 @@ export function SystemView() {
                   <h2 className="text-[15px] font-semibold">{c.name}</h2>
                   <p className="text-[12px] text-fg-muted">{c.provider} · {c.kind}</p>
                 </div>
-                <StatusDot state={connDot(c.status)} />
+                <StatusDot state={connDot(c.status)} label={connLabel(c.status)} />
               </div>
               <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-[12px] sm:grid-cols-4">
                 <div><dt className="eyebrow">Latency</dt><dd className="num mt-0.5">{c.latencyMs !== null ? formatDuration(c.latencyMs) : "—"}</dd><dd className="text-[11px] text-fg-muted">{c.latencyLabel}</dd></div>
@@ -88,6 +89,13 @@ export function SystemView() {
               </dl>
               <p className="num break-all text-[11px] text-fg-muted">Endpoint: {c.endpoint ?? "—"}</p>
               {c.lastError ? <p className="text-[12px] text-warn" role="status">Last issue: {c.lastError}</p> : null}
+              {c.status === "needs_server" ? <p className="text-[12px] text-fg-muted">{NO_SERVER_NOTE}.</p> : null}
+              {c.status === "not_connected" ? (
+                <p className="text-[12px] text-fg-secondary">
+                  Not connected ·{" "}
+                  <Link href={CONN_SIGNIN_HREF[c.id] ?? "/settings#broker"} className="text-brand-aqua-text hover:underline">Sign in on Settings</Link>
+                </p>
+              ) : null}
               <p className="text-[12px] text-fg-secondary">{c.note}</p>
               <div>
                 <Button size="sm" icon="refresh" disabled={!canReconnect} loading={busy === c.id} onClick={() => reconnect(c)}>

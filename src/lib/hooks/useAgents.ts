@@ -18,6 +18,7 @@ export function useAgentInputs(): AgentInputs | null {
   const backtest = useActivity((s) => s.backtest);
   const research = useActivity((s) => s.research);
   const status = useBroker((s) => s.status);
+  const noServer = useBroker((s) => s.noServer);
   const paper = usePaper((s) => s.state);
 
   return useMemo(() => {
@@ -36,6 +37,7 @@ export function useAgentInputs(): AgentInputs | null {
       backtest,
       research,
       broker: status ? status.india : null,
+      brokerNoServer: !status && noServer,
       paper: {
         openOrders: paper.orders.filter((o) => o.status === "open").length,
         positions,
@@ -44,7 +46,7 @@ export function useAgentInputs(): AgentInputs | null {
         dailyLossHit: (paper.dailyRealized[dayKey(now)] ?? 0) <= -paper.limits.maxDailyLoss,
       },
     };
-  }, [now, conns, tickers, strategies, backtest, research, status, paper]);
+  }, [now, conns, tickers, strategies, backtest, research, status, noServer, paper]);
 }
 
 export function useAgents() {

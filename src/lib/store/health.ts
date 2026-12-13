@@ -1,7 +1,18 @@
 "use client";
 import { create } from "zustand";
 
-export type ConnStatus = "connecting" | "connected" | "degraded" | "disconnected" | "error" | "not_configured" | "idle";
+export type ConnStatus =
+  | "connecting"
+  | "connected"
+  | "degraded"
+  | "disconnected"
+  | "error"
+  | "not_configured"
+  /** Configured on the server, but the daily broker sign-in has not happened. */
+  | "not_connected"
+  /** Server-side integration with no TWAI server to run on (static showcase / server unreachable). */
+  | "needs_server"
+  | "idle";
 
 export interface ConnectionHealth {
   id: string;

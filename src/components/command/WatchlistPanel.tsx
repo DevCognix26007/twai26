@@ -52,8 +52,24 @@ export function WatchlistPanel() {
 
 export function IndiaWatchPanel() {
   const status = useBroker((s) => s.status);
+  const noServer = useBroker((s) => s.noServer);
+  const error = useBroker((s) => s.error);
   if (!status) return (
-    <Panel title="India · NSE / BSE" eyebrow="Equities" ><Skeleton className="h-20 w-full" /></Panel>
+    <Panel title="India · NSE / BSE" eyebrow="Equities" padded={!(noServer || error)}>
+      {noServer ? (
+        <StateView
+          state="empty"
+          compact
+          title="Needs the TWAI server"
+          description="India quotes need a broker connection on the TWAI server."
+          action={<Link href="/settings"><Button size="sm" icon="plug">Open Settings</Button></Link>}
+        />
+      ) : error ? (
+        <StateView state="error" compact title="Could not check the broker" description={error} action={<Link href="/settings"><Button size="sm">Open Settings</Button></Link>} />
+      ) : (
+        <Skeleton className="h-20 w-full" />
+      )}
+    </Panel>
   );
   const k = status.india;
   const label = k.provider ? PROVIDER_LABEL[k.provider] : "broker";

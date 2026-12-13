@@ -110,20 +110,25 @@ export function DataRuntime() {
       const s = useBroker.getState();
       const upsert = useHealth.getState().upsert;
       if (!s.status) {
+        if (s.noServer) {
+          // No TWAI server (static showcase / unreachable): a neutral state, not a broker failure.
+          for (const id of ["kite", "angel", "gemini"]) upsert(id, { status: "needs_server", lastError: null, latencyMs: null });
+          return;
+        }
         upsert("kite", { status: "error", lastError: s.error });
         upsert("angel", { status: "error", lastError: s.error });
         return;
       }
       const k = s.status.kite;
       upsert("kite", {
-        status: !k.configured ? "not_configured" : k.connected ? "connected" : "degraded",
+        status: !k.configured ? "not_configured" : k.connected ? "connected" : "not_connected",
         lastError: k.configured && !k.connected ? "Login required (tokens expire daily at 06:00 IST)" : null,
         latencyMs: performance.now() - t0,
         latencyLabel: "status round-trip",
       });
       const a = s.status.angel;
       upsert("angel", {
-        status: !a.configured ? "not_configured" : a.connected ? "connected" : "degraded",
+        status: !a.configured ? "not_configured" : a.connected ? "connected" : "not_connected",
         lastError: a.configured && !a.connected ? "Sign-in required (sessions end at midnight IST)" : null,
         latencyMs: performance.now() - t0,
         latencyLabel: "status round-trip",

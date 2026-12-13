@@ -3,12 +3,15 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Button, StateView } from "@/components/ui";
 import { AngelLogin } from "@/components/common/AngelLogin";
+import { NoServerNotice } from "@/components/common/NoServer";
 import { PROVIDER_LABEL, useBroker } from "@/lib/store/broker";
 
 /** Renders children only when an India broker (Angel One or Kite) is configured AND signed in; otherwise an honest state. */
 export function BrokerGate({ children, what }: { children: ReactNode; what: string }) {
   const status = useBroker((s) => s.status);
   const error = useBroker((s) => s.error);
+  const noServer = useBroker((s) => s.noServer);
+  if (!status && noServer) return <NoServerNotice />;
   if (!status && error)
     return <StateView state="error" title="Could not reach the server" description={error} />;
   if (!status) return <StateView state="loading" title="Checking broker connection" rows={6} />;

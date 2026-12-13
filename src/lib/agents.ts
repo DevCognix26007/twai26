@@ -39,6 +39,8 @@ export interface AgentInputs {
   backtest: Job;
   research: Job;
   broker: { configured: boolean; connected: boolean; liveOrdersEnabled: boolean; provider?: string | null } | null;
+  /** No TWAI server to ask about brokers (static showcase / unreachable). */
+  brokerNoServer?: boolean;
   paper: {
     openOrders: number;
     positions: number;
@@ -100,6 +102,7 @@ export function deriveSystem(i: AgentInputs): AgentStatus {
 }
 
 export function deriveExecution(i: AgentInputs): AgentStatus {
+  if (!i.broker && i.brokerNoServer) return agent("execution", "not_configured", "Brokers run on the TWAI server deploy · paper trading only");
   if (!i.broker) return agent("execution", "processing", "Checking broker configuration");
   if (!i.broker.configured) return agent("execution", "not_configured", "No broker keys on server · paper trading only");
   const name = i.broker.provider === "angel" ? "Angel One" : "Kite";

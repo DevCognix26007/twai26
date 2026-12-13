@@ -57,7 +57,7 @@ export function useKiteQuotes(instruments: string[], enabled: boolean, pollMs = 
         if (!alive) return;
         const err = e as Error & { code?: string };
         setState({ kind: "error", code: err.code ?? "error", message: err.message });
-        useHealth.getState().upsert(provider, { status: err.code === "login_required" ? "degraded" : "error", lastError: err.message });
+        useHealth.getState().upsert(provider, { status: err.code === "login_required" ? "not_connected" : "error", lastError: err.message });
       }
     };
     load();

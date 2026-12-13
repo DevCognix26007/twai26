@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
 import { Panel, StatusDot } from "@/components/ui";
-import { connDot } from "@/components/common/states";
+import { CONN_SIGNIN_HREF, connDot, connLabel } from "@/components/common/states";
 import { formatAge, formatDuration } from "@/lib/format";
 import { useNow } from "@/lib/hooks/useNow";
+import { NO_SERVER_NOTE } from "@/lib/store/broker";
 import { useHealth } from "@/lib/store/health";
 
 export function ConnectivityPanel() {
@@ -18,12 +19,23 @@ export function ConnectivityPanel() {
             <li key={c.id} className="flex items-center gap-3 px-4 py-2.5">
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[13px] font-medium text-fg">{c.name}</p>
-                <p className="num truncate text-[11px] text-fg-muted">
-                  {c.latencyMs !== null ? `${formatDuration(c.latencyMs)} ${c.latencyLabel}` : c.provider}
-                  {age !== null ? ` · last ${formatAge(age)}` : ""}
-                </p>
+                {c.status === "needs_server" ? (
+                  <p className="truncate text-[11px] text-fg-muted">{NO_SERVER_NOTE}</p>
+                ) : c.status === "not_connected" ? (
+                  <p className="truncate text-[11px] text-fg-muted">
+                    Sign-in required ·{" "}
+                    <Link href={CONN_SIGNIN_HREF[c.id] ?? "/settings#broker"} className="text-brand-aqua-text hover:underline">
+                      Open Settings
+                    </Link>
+                  </p>
+                ) : (
+                  <p className="num truncate text-[11px] text-fg-muted">
+                    {c.latencyMs !== null ? `${formatDuration(c.latencyMs)} ${c.latencyLabel}` : c.provider}
+                    {age !== null ? ` · last ${formatAge(age)}` : ""}
+                  </p>
+                )}
               </div>
-              <StatusDot state={connDot(c.status)} />
+              <StatusDot state={connDot(c.status)} label={connLabel(c.status)} />
             </li>
           );
         })}
