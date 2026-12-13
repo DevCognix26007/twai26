@@ -1,17 +1,14 @@
 "use client";
-import { motion, useInView } from "motion/react";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { fitFontSize } from "@/lib/marketing/noise";
-import { EASE } from "./motion";
 
 const useIso = typeof window === "undefined" ? () => {} : useLayoutEffect;
 
-/** "TradingWave" set to span the container exactly; letters rise with a stagger on enter. */
+/** "TradingWave" set to span the container exactly; letters rise with a stagger on enter (CSS reveal). */
 export function FitWordmark({ text = "TradingWave" }: { text?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const probe = useRef<HTMLSpanElement>(null);
   const [size, setSize] = useState<number | null>(null);
-  const go = useInView(box, { once: true, margin: "0px 0px -5% 0px" });
 
   useIso(() => {
     const fit = () => {
@@ -35,19 +32,14 @@ export function FitWordmark({ text = "TradingWave" }: { text?: string }) {
         ))}
       </span>
       <p
+        data-reveal="mask"
         className="-mb-[0.16em] overflow-hidden whitespace-nowrap pb-[0.16em] font-medium leading-[0.86] tracking-[-0.06em]"
         style={{ fontSize: size ? `${size}px` : "15.5vw" }}
       >
         {Array.from(text).map((ch, i) => (
-          <motion.span
-            key={i}
-            className="inline-block"
-            initial={{ y: "100%" }}
-            animate={go ? { y: "0%" } : undefined}
-            transition={{ duration: 1.1, ease: EASE, delay: i * 0.045 }}
-          >
+          <span key={i} className="mk-ch" style={{ "--d": `${Math.round(i * 45) / 1000}s` } as CSSProperties}>
             {ch}
-          </motion.span>
+          </span>
         ))}
       </p>
     </div>

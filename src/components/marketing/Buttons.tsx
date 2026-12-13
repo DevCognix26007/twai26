@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { RollText } from "@/components/motion/RollText";
 import { cn } from "@/components/ui/cn";
+import { SiteLink } from "./SiteLink";
 
 /**
  * Primary CTA: solid rectangle, rolling label, magnetic on fine pointers.
@@ -42,9 +42,9 @@ export function PrimaryCta({
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       ) : (
-        <Link href={href} className={cls} data-cursor={cursor}>
+        <SiteLink href={href} className={cls} data-cursor={cursor}>
           {inner}
-        </Link>
+        </SiteLink>
       )}
     </Magnetic>
   );
@@ -89,8 +89,8 @@ export function TextLink({
       </a>
     );
   return (
-    <Link href={href} className={cls}>
+    <SiteLink href={href} className={cls}>
       {inner}
-    </Link>
+    </SiteLink>
   );
 }

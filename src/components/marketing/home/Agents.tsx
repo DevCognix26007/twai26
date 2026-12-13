@@ -7,6 +7,8 @@ import { IndexLabel, MaskLines, RiseNumber, Rule } from "../motion";
 
 const TOTAL = AGENT_ORDER.length;
 const PAN_END = 0.94;
+/** Scroll px per px of sideways travel (1 = one to one). Below 1 the pan moves faster than the scroll. */
+const PAN_RATE = 0.7;
 
 function Card({ i }: { i: number }) {
   const id = AGENT_ORDER[i]!;
@@ -52,7 +54,8 @@ export function Agents() {
   const track = useRef<HTMLDivElement>(null);
   const [dist, setDist] = useState(0);
   const [wide, setWide] = useState(false);
-  const [count, setCount] = useState(1);
+  const counter = useRef<HTMLSpanElement>(null);
+  const lastCount = useRef(1);
   const { scrollYProgress } = useScroll({ target: outer, offset: ["start start", "end end"] });
   const x = useMotionValue(0);
   const rail = useTransform(scrollYProgress, [0, PAN_END], [0, 1]);
@@ -61,7 +64,12 @@ export function Agents() {
   const pan = (p: number) => (wide ? -Math.min(1, p / PAN_END) * dist : 0);
   useMotionValueEvent(scrollYProgress, "change", (p) => {
     x.set(pan(p));
-    setCount(Math.min(TOTAL, Math.max(1, Math.round(Math.min(1, p / PAN_END) * (TOTAL - 1)) + 1)));
+    // The counter is written straight to the DOM: no React render per scroll frame.
+    const c = Math.min(TOTAL, Math.max(1, Math.round(Math.min(1, p / PAN_END) * (TOTAL - 1)) + 1));
+    if (c !== lastCount.current && counter.current) {
+      lastCount.current = c;
+      counter.current.textContent = String(c).padStart(2, "0");
+    }
   });
   useEffect(() => {
     x.set(wide ? -Math.min(1, scrollYProgress.get() / PAN_END) * dist : 0);
@@ -99,7 +107,7 @@ export function Agents() {
       ref={outer}
       aria-labelledby="agents-title"
       className="mk-dark relative"
-      style={wide ? { height: `calc(100svh + ${Math.ceil(dist / PAN_END)}px)` } : undefined}
+      style={wide ? { height: `calc(100svh + ${Math.ceil((dist * PAN_RATE) / PAN_END)}px)` } : undefined}
     >
       <div className={wide ? "sticky top-0 flex h-[100svh] flex-col justify-center gap-[clamp(28px,5vh,56px)] overflow-hidden pb-[clamp(20px,4vh,48px)] pt-[clamp(80px,10vh,112px)]" : "mk-section"}>
         <div className="mk-wrap flex items-end justify-between gap-8">
@@ -111,7 +119,7 @@ export function Agents() {
             <div className="hidden w-[min(28vw,360px)] shrink-0 pb-2 lg:block">
               <p className="mk-label flex justify-between">
                 <span className="tabular-nums">
-                  {String(count).padStart(2, "0")}
+                  <span ref={counter}>{String(lastCount.current).padStart(2, "0")}</span>
                   <span className="mk-muted">/{String(TOTAL).padStart(2, "0")}</span>
                 </span>
                 <span className="mk-muted">Scroll</span>

@@ -3,7 +3,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { contrastRatio, parseTriplet, type RGB } from "@/lib/a11y/contrast";
 import { BONE, INK, LIT_MIN_STATEMENT, MUTED_ALPHA, SECONDARY_ALPHA, SIGNAL, SIGNAL_SOFT } from "@/components/marketing/palette";
-import { clamp01, createNoise2D, fitFontSize, pinProgress, smooth, stepAt } from "@/lib/marketing/noise";
+import { clamp01, createNoise2D, fitFontSize, isLowEndDevice, pinProgress, smooth, stepAt, WAVES, waveHeight } from "@/lib/marketing/noise";
+import { isSiteRoute } from "@/lib/marketing/routes";
 
 const hex = (h: string): RGB => {
   const n = parseInt(h.slice(1), 16);
@@ -96,5 +97,49 @@ describe("wave field maths", () => {
   it("fitFontSize scales text to its container", () => {
     expect(fitFontSize(1200, 600, 100)).toBe(200);
     expect(fitFontSize(0, 600, 100)).toBe(100);
+  });
+});
+
+describe("wave field performance helpers", () => {
+  it("the split (per-sample x per-line) form equals the direct wave sum", () => {
+    for (let n = 0; n < 200; n++) {
+      const x = (n * 0.731) % 24 - 12;
+      const z = 1.15 + ((n * 1.37) % 12.8);
+      const t = n * 0.29;
+      let split = 0;
+      for (const [kx, kz, w, p, a] of WAVES) {
+        const ph = kz * z + p + w * t;
+        split += a * Math.sin(kx * x) * Math.cos(ph) + a * Math.cos(kx * x) * Math.sin(ph);
+      }
+      expect(split).toBeCloseTo(waveHeight(x, z, t), 6);
+    }
+  });
+  it("keeps a spread and crest share close to the old simplex field", () => {
+    let sum = 0;
+    let sq = 0;
+    let crest = 0;
+    const n = 20000;
+    for (let i = 0; i < n; i++) {
+      const v = waveHeight(((i * 0.6180339) % 1) * 24 - 12, 1.15 + ((i * 0.4142135) % 1) * 12.85, (i * 0.7320508) % 200);
+      sum += v;
+      sq += v * v;
+      if (v > 0.62) crest++;
+    }
+    const sd = Math.sqrt(sq / n - (sum / n) ** 2);
+    expect(sd).toBeGreaterThan(0.42);
+    expect(sd).toBeLessThan(0.6);
+    expect(crest / n).toBeGreaterThan(0.07);
+    expect(crest / n).toBeLessThan(0.18);
+  });
+  it("flags low-end devices by cores or memory", () => {
+    expect(isLowEndDevice({ hardwareConcurrency: 4, deviceMemory: 8 })).toBe(true);
+    expect(isLowEndDevice({ hardwareConcurrency: 8, deviceMemory: 4 })).toBe(true);
+    expect(isLowEndDevice({ hardwareConcurrency: 8, deviceMemory: 8 })).toBe(false);
+    expect(isLowEndDevice({})).toBe(false);
+    expect(isLowEndDevice(undefined)).toBe(false);
+  });
+  it("only marketing routes are prefetched eagerly", () => {
+    for (const r of ["/", "/platform", "/engine/", "/about#team", "/security?x=1"]) expect(isSiteRoute(r)).toBe(true);
+    for (const r of ["/terminal", "/research", "/paper", "/markets"]) expect(isSiteRoute(r)).toBe(false);
   });
 });

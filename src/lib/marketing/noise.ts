@@ -65,6 +65,38 @@ export function createNoise2D(seed = 7): (x: number, y: number) => number {
   };
 }
 
+/**
+ * The wave field's height function, as a sum of plane waves: [kx, kz, w, phase, amp].
+ * Each term is sin(kx*x + kz*z + w*t + phase), which splits into a per-sample part
+ * (sin/cos of kx*x, computed once on resize) and a per-line part (sin/cos of kz*z + w*t,
+ * a handful per line per frame), so a frame costs a few multiply-adds per point instead
+ * of two simplex lookups. Tuned to match the old simplex field's spread, crest share and
+ * drift speed.
+ */
+export const WAVES: ReadonlyArray<readonly [number, number, number, number, number]> = [
+  [0.9, 0.55, -0.37, 0.3, 0.445],
+  [-0.7, 0.72, 0.3, 1.7, 0.38],
+  [0.45, -0.45, 0.24, 4.4, 0.3],
+  [1.9, 1.25, 0.62, 2.9, 0.17],
+  [-1.7, 1.4, -0.57, 4.1, 0.15],
+  [0.55, 0.8, -1.1, 0, 0.22],
+];
+
+/** Reference (unsplit) form of the wave field height at world (x, z) and time t. */
+export function waveHeight(x: number, z: number, t: number): number {
+  let h = 0;
+  for (const [kx, kz, w, p, a] of WAVES) h += a * Math.sin(kx * x + kz * z + w * t + p);
+  return h;
+}
+
+/** True on devices that should get the lightest wave field (few cores or little memory). */
+export function isLowEndDevice(nav: { hardwareConcurrency?: number; deviceMemory?: number } | undefined): boolean {
+  if (!nav) return false;
+  const cores = nav.hardwareConcurrency ?? 8;
+  const mem = nav.deviceMemory ?? 8;
+  return cores <= 4 || mem <= 4;
+}
+
 /** Clamp to [0, 1]. */
 export const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : Number.isNaN(v) ? 0 : v);
 

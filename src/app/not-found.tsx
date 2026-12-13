@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { StateView } from "@/components/ui";
+import { ProductFonts } from "@/app/_fonts/ProductFonts";
 
 export default function NotFound() {
   return (
     <main id="main" className="container-site flex min-h-dvh items-center justify-center py-16">
+      <ProductFonts />
       <div className="max-w-xl">
         <h1 className="sr-only">Not found</h1>
         <StateView

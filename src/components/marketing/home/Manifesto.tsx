@@ -13,7 +13,7 @@ export const MANIFESTO =
 export function Manifesto() {
   const pin = useRef<HTMLElement>(null);
   return (
-    <section ref={pin} aria-label="Manifesto" className="mk-dark relative h-[150svh] motion-reduce:h-auto">
+    <section ref={pin} aria-label="Manifesto" className="mk-dark relative h-[135svh] motion-reduce:h-auto">
       <div className="sticky top-0 flex min-h-[100svh] items-center py-[clamp(88px,12vh,140px)] motion-reduce:static motion-reduce:min-h-0 motion-reduce:py-[clamp(104px,11vw,208px)]">
         <div className="mk-wrap">
           <ScrollLit

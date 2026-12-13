@@ -1,3 +1,4 @@
+import { ProductFonts } from "@/app/_fonts/ProductFonts";
 import { DataRuntime } from "@/components/shell/DataRuntime";
 import { LegalFooter } from "@/components/shell/LegalFooter";
 import { MobileNav } from "@/components/shell/MobileNav";
@@ -8,6 +9,7 @@ import { Topbar } from "@/components/shell/Topbar";
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div id="app-root" className="relative flex min-h-dvh">
+      <ProductFonts />
       {/* Live feeds and paper matching run inside the product only; the marketing site carries no market data. */}
       <DataRuntime />
       <div className="aurora pointer-events-none fixed inset-0 -z-10" aria-hidden />

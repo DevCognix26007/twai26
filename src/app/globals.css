@@ -5,6 +5,12 @@
 @tailwind utilities;
 
 @layer base {
+  /* System fallbacks; the product shell overrides these with IBM Plex / Newsreader (ProductFonts). */
+  :root {
+    --font-ui: ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, monospace;
+    --font-serif: ui-serif, Georgia, serif;
+  }
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
@@ -125,9 +131,6 @@
   }
 }
 
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -190,19 +193,59 @@ body:has(.mk) { background: #0A0B0F; }
 html.mk-cursor-on .mk, html.mk-cursor-on .mk * { cursor: none; }
 html.mk-cursor-on .mk input, html.mk-cursor-on .mk textarea, html.mk-cursor-on .mk select { cursor: auto; }
 
-/* First-load intro (pure CSS so it never blocks content; the class is set before paint). */
+/* First-load intro (pure CSS so it never blocks content; the class is set before paint).
+   Whole thing is gone by 0.6s; repeat visits in a session skip it. */
 .mk-intro-overlay { display: none; }
 html.mk-intro .mk-intro-overlay {
   display: block; position: fixed; inset: 0; z-index: 90; background: #0A0B0F;
-  animation: mk-intro-out 0.45s cubic-bezier(0.65, 0, 0.35, 1) 0.95s forwards;
+  animation: mk-intro-out 0.28s cubic-bezier(0.65, 0, 0.35, 1) 0.32s forwards;
 }
 .mk-intro-line {
   position: absolute; left: 0; right: 0; top: 60%; height: 1px; background: #2E37FF;
   transform: scaleX(0); transform-origin: left;
-  animation: mk-line-draw 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards;
+  animation: mk-line-draw 0.38s cubic-bezier(0.65, 0, 0.35, 1) 0.02s forwards;
 }
 @keyframes mk-intro-out { to { opacity: 0; visibility: hidden; } }
 @keyframes mk-line-draw { to { transform: scaleX(1); } }
+
+/* Reveals (components/marketing/motion.tsx). Transform and opacity only. Start states apply
+   only with html.mk-js (set before paint, removed if the reveal observer never boots) and only
+   without reduced motion; [data-in] is set by the shared observer. `.mk-auto` / `.mk-rise-auto`
+   play on first paint as CSS animations, so above-the-fold copy never waits for JS. */
+.mk { --mk-ease: cubic-bezier(0.16, 1, 0.3, 1); }
+html.mk-intro-d .mk { --intro: 0.3s; }
+.mk-ml { display: block; transform-origin: bottom left; transition: transform 1s var(--mk-ease) var(--d, 0s); }
+.mk-mw { display: inline-block; white-space: nowrap; transform-origin: bottom left; transition: transform 1.05s var(--mk-ease) var(--d, 0s); }
+.mk-ch { display: inline-block; transition: transform 1.1s var(--mk-ease) var(--d, 0s); }
+.mk-rise { transition: opacity 1s var(--mk-ease) var(--d, 0s), transform 1s var(--mk-ease) var(--d, 0s); }
+.mk-rule-draw { transition: transform 1.3s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s); }
+@keyframes mk-mask-in { from { transform: translate3d(0, 105%, 0) skewY(3deg); } to { transform: translate3d(0, 0, 0); } }
+@keyframes mk-word-in { from { transform: translate3d(0, 108%, 0) skewY(4deg); } to { transform: translate3d(0, 0, 0); } }
+@keyframes mk-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mk-rise-in { from { opacity: 0; transform: translate3d(0, var(--y, 24px), 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .mk-auto .mk-ml { animation: mk-mask-in 1s var(--mk-ease) calc(var(--d, 0s) + var(--intro, 0s)) both; }
+  .mk-auto .mk-mw { animation: mk-word-in 1.05s var(--mk-ease) calc(var(--d, 0s) + var(--intro, 0s)) both; }
+  .mk-rise-auto { animation: mk-rise-in 0.9s var(--mk-ease) calc(var(--d, 0s) + var(--intro, 0s)) both; }
+  .mk-fade-auto { animation: mk-fade-in 1s var(--mk-ease) calc(var(--d, 0s) + var(--intro, 0s)) both; }
+  html.mk-js [data-reveal="mask"]:not([data-in]) .mk-ml { transform: translate3d(0, 105%, 0) skewY(3deg); }
+  html.mk-js [data-reveal="mask"]:not([data-in]) .mk-mw { transform: translate3d(0, 108%, 0) skewY(4deg); }
+  html.mk-js [data-reveal="mask"]:not([data-in]) .mk-ch { transform: translate3d(0, 100%, 0); }
+  html.mk-js [data-reveal="rise"]:not([data-in]) { opacity: 0; transform: translate3d(0, var(--y, 24px), 0); }
+  html.mk-js [data-reveal="rule"][data-axis="x"]:not([data-in]) { transform: scaleX(0); }
+  html.mk-js [data-reveal="rule"][data-axis="y"]:not([data-in]) { transform: scaleY(0); }
+  html.mk-js [data-reveal="num"]:not([data-in]) > span { transform: translate3d(0, 105%, 0); }
+  /* Native smooth scrolling for in-page anchors (replaces the old JS smooth scroller). */
+  html.mk-site { scroll-behavior: smooth; }
+}
+
+/* Scroll-lit words: one --p per block drives every word's opacity. */
+.mk-lit [aria-hidden] > span {
+  opacity: calc(var(--min) + (1 - var(--min)) * clamp(0, (var(--p) - var(--a)) / var(--w), 1));
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-lit [aria-hidden] > span { opacity: 1; }
+}
 
 /* Scroll cue: a 1px line that loops downward. */
 .mk-cue { animation: mk-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
@@ -220,6 +263,17 @@ html.mk-intro .mk-intro-overlay {
 @keyframes mk-travel-y { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(0, calc(100% + 48px), 0); } }
 .mk-paused { animation-play-state: paused; }
 
+/* Core orbit: the ring turns once per 120s; nodes counter-rotate about their ring point
+   (50% 7px) so labels stay upright. */
+.mk-orbit-node { transform: translate(-50%, -7px); transform-origin: 50% 7px; }
+@media (prefers-reduced-motion: no-preference) {
+  .mk-orbit { animation: mk-spin 120s linear infinite; }
+  .mk-orbit-node { animation: mk-spin-rev 120s linear infinite; }
+}
+.mk-orbit.mk-paused, .mk-paused .mk-orbit-node { animation-play-state: paused; }
+@keyframes mk-spin { to { transform: rotate(360deg); } }
+@keyframes mk-spin-rev { from { transform: translate(-50%, -7px) rotate(0deg); } to { transform: translate(-50%, -7px) rotate(-360deg); } }
+
 @media (prefers-reduced-motion: reduce) {
   html.mk-intro .mk-intro-overlay { display: none; }
   .mk-cue, .mk-travel-x, .mk-travel-y { animation: none; }
@@ -231,8 +285,7 @@ html.mk-intro .mk-intro-overlay {
 /* Index numbers ("03"): the real value is always the text. After hydration it waits below a
    mask and rises once when in view. Without JS or with reduced motion it simply shows. */
 .mk-rise-num { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.06em; margin-bottom: -0.06em; }
-.mk-rise-num > span { display: inline-block; transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform; }
-.mk-rise-num[data-state="armed"] > span { transform: translate3d(0, 105%, 0); }
+.mk-rise-num > span { display: inline-block; transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s); }
 
 /* Rolled duplicate labels never get selected or copied. */
 .mk-roll-dup { user-select: none; -webkit-user-select: none; }

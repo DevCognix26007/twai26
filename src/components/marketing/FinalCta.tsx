@@ -9,7 +9,7 @@ export function FinalCta({ wordmark = true, tone = "dark" }: { wordmark?: boolea
   const light = tone === "light";
   return (
     <section aria-labelledby="cta-title" className={`${light ? "mk-light" : "mk-dark"} relative overflow-hidden`}>
-      {light ? null : <WaveField intensity={0.7} opacity={0.42} horizon={0.38} focus={0.6} lines={54} />}
+      {light ? null : <WaveField intensity={0.7} opacity={0.42} horizon={0.38} focus={0.6} lines={32} />}
       <div className={`mk-wrap relative pt-[clamp(120px,13vw,220px)] ${wordmark ? "pb-10" : "pb-[clamp(120px,13vw,220px)]"}`}>
         <IndexLabel>Start in paper</IndexLabel>
         <MaskLines id="cta-title" lines={["Test your next idea", "on today's market."]} className="mk-display mk-h2 mt-8" />

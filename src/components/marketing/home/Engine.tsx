@@ -55,7 +55,7 @@ export function Engine() {
       </div>
 
       {/* Desktop: pinned three-step stage. Heading, stage word and step copy share every frame. */}
-      <div ref={pin} className="relative hidden h-[240svh] lg:block motion-reduce:lg:hidden">
+      <div ref={pin} className="relative hidden h-[195svh] lg:block motion-reduce:lg:hidden">
         <div className="sticky top-0 flex h-[100svh] items-center pb-[clamp(24px,4vh,48px)] pt-[clamp(88px,11vh,120px)]">
           <div className="mk-wrap mk-grid w-full items-center">
             <div className="col-span-7">

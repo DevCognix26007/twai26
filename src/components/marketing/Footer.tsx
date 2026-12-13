@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiteLink } from "./SiteLink";
 import { GITHUB_URL } from "@/components/home/content";
 import { IstClock } from "./IstClock";
 import { Wordmark } from "./Nav";
@@ -48,9 +49,9 @@ export function Footer() {
                         <span className="sr-only"> (opens in a new tab)</span>
                       </a>
                     ) : (
-                      <Link href={l.href} className="mk-link text-[15px]">
+                      <SiteLink href={l.href} className="mk-link text-[15px]">
                         {l.label}
-                      </Link>
+                      </SiteLink>
                     )}
                   </li>
                 ))}

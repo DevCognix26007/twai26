@@ -8,58 +8,32 @@ import { EASE, IndexLabel, MaskLines, Rise } from "../motion";
 
 const N = AGENT_ORDER.length;
 const RING = 40; // ring radius in a 100x100 box
-const DEG_PER_S = 360 / 120;
 
 /**
  * The core: an SVG orbit (one ink core, eight agent nodes on a slowly turning ring).
  * Nodes are real buttons; hover, focus or the 2.4s auto-cycle lights one in signal blue,
- * draws its spoke and shows its brief in the panel. Rotation and cycling pause offscreen.
+ * draws its spoke and shows its brief in the panel. The ring turns with a CSS animation
+ * (one turn per 120s, nodes counter-rotate to stay upright): compositor only, no JS per frame.
+ * Rotation and cycling pause offscreen; reduced motion holds it still.
  */
 export function Core() {
   const [active, setActive] = useState(0);
   const [held, setHeld] = useState(false);
   const box = useRef<HTMLDivElement>(null);
-  const spokes = useRef<SVGGElement>(null);
-  const nodes = useRef<(HTMLButtonElement | null)[]>([]);
   const inView = useInView(box, { margin: "0px 0px -10% 0px" });
   const reduce = useReducedMotion();
 
-  // Ring rotation: transform writes only, no React renders per frame.
+  // The ring and its counter-rotating nodes are separate CSS animations; lock them to one clock
+  // whenever they start or resume so labels stay exactly upright.
   useEffect(() => {
     const el = box.current;
-    if (!el) return;
-    let size = el.clientWidth;
-    const ro = new ResizeObserver(() => {
-      size = el.clientWidth;
-      place(angle);
+    if (!el || reduce || typeof el.getAnimations !== "function") return;
+    const id = requestAnimationFrame(() => {
+      const spins = el.getAnimations({ subtree: true }).filter((a) => (a as CSSAnimation).animationName?.startsWith("mk-spin"));
+      const t = spins[0]?.currentTime;
+      if (t !== null && t !== undefined) for (const a of spins) a.currentTime = t;
     });
-    ro.observe(el);
-    let angle = -90;
-    let raf = 0;
-    let last = 0;
-    const place = (a: number) => {
-      spokes.current?.setAttribute("transform", `rotate(${a + 90} 50 50)`);
-      for (let i = 0; i < N; i++) {
-        const n = nodes.current[i];
-        if (!n) continue;
-        const th = ((a + (i * 360) / N) * Math.PI) / 180;
-        const x = ((50 + RING * Math.cos(th)) / 100) * size;
-        const y = ((50 + RING * Math.sin(th)) / 100) * size;
-        n.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -7px)`;
-      }
-    };
-    const loop = (now: number) => {
-      if (last) angle += ((now - last) / 1000) * DEG_PER_S;
-      last = now;
-      place(angle);
-      raf = requestAnimationFrame(loop);
-    };
-    place(angle);
-    if (inView && !reduce) raf = requestAnimationFrame(loop);
-    return () => {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-    };
+    return () => cancelAnimationFrame(id);
   }, [inView, reduce]);
 
   // Auto-cycle while nobody is pointing at a node.
@@ -115,10 +89,11 @@ export function Core() {
               className="relative mx-auto aspect-square w-full max-w-[640px] select-none"
               onPointerLeave={() => setHeld(false)}
             >
+              <div className={cn("mk-orbit absolute inset-0", !inView && "mk-paused")}>
               <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
                 <circle cx="50" cy="50" r={RING} fill="none" stroke="rgb(10 11 15 / 0.16)" strokeWidth="0.15" />
                 <circle cx="50" cy="50" r={RING - 9} fill="none" stroke="rgb(10 11 15 / 0.08)" strokeWidth="0.12" />
-                <g ref={spokes}>
+                <g>
                   {AGENT_ORDER.map((a, i) => {
                     const th = ((i * 360) / N - 90) * (Math.PI / 180);
                     const x = 50 + RING * Math.cos(th);
@@ -144,17 +119,12 @@ export function Core() {
                 </g>
                 <circle cx="50" cy="50" r="13" fill="#0A0B0F" />
               </svg>
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <span className="text-center text-[clamp(14px,1.5vw,20px)] font-medium tracking-[-0.03em] text-bone">AI Core</span>
-              </div>
               {AGENT_ORDER.map((a, i) => {
                 const on = i === active;
+                const th = ((i * 360) / N - 90) * (Math.PI / 180);
                 return (
+                  <span key={a} className="absolute h-0 w-0" style={{ left: `${50 + RING * Math.cos(th)}%`, top: `${50 + RING * Math.sin(th)}%` }}>
                   <button
-                    key={a}
-                    ref={(el) => {
-                      nodes.current[i] = el;
-                    }}
                     type="button"
                     aria-pressed={on}
                     aria-label={`${AGENT_DETAIL[a].name}: ${AGENT_DETAIL[a].role}`}
@@ -169,7 +139,7 @@ export function Core() {
                     }}
                     onBlur={() => setHeld(false)}
                     onClick={() => setActive(i)}
-                    className="group absolute left-0 top-0 flex flex-col items-center gap-2 p-1 will-change-transform"
+                    className="mk-orbit-node group absolute left-0 top-0 flex flex-col items-center gap-2 p-1"
                   >
                     <span
                       aria-hidden
@@ -187,8 +157,13 @@ export function Core() {
                       {AGENT_DETAIL[a].name.replace(" AI", "")}
                     </span>
                   </button>
+                  </span>
                 );
               })}
+              </div>
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <span className="text-center text-[clamp(14px,1.5vw,20px)] font-medium tracking-[-0.03em] text-bone">AI Core</span>
+              </div>
             </div>
             <div className="mx-auto mt-10 flex max-w-[640px] flex-col gap-1 bg-ink px-6 py-5 text-bone sm:flex-row sm:items-center sm:justify-between">
               <span className="text-[17px] font-medium tracking-[-0.02em]">Unified Trading Engine</span>

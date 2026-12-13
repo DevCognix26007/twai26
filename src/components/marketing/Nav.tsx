@@ -142,7 +142,7 @@ export function Nav() {
         {open ? (
           <motion.div
             id="mk-menu"
-            data-lenis-prevent
+           
             className="fixed inset-0 z-[45] flex flex-col bg-ink pt-[96px] text-bone lg:hidden"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
