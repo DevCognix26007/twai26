@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { SiteLink } from "./SiteLink";
-import { GITHUB_URL } from "@/components/home/content";
 import { IstClock } from "./IstClock";
 import { Wordmark } from "./Nav";
 
